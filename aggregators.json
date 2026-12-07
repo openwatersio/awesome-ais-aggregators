@@ -1,5 +1,97 @@
 [
   {
+    "id": "open-waters-ais",
+    "name": "Open Waters AIS",
+    "protocols": "UDP, MQTT, HTTP, WebSocket",
+    "signup": "Send UDP without an account. Use a token for MQTT, HTTP, or WebSocket.",
+    "benefit": "Named station credit and per-message source and station identifiers.",
+    "checkedOn": "2026-12-07",
+    "setupUrl": "https://openwaters.io/ais/contribute/",
+    "access": {
+      "free": {
+        "status": "yes",
+        "detail": "Public map and anonymous noncommercial API. Free tokens raise limits.",
+        "sourceUrl": "https://openwaters.io/api/ais/"
+      },
+      "research": {
+        "status": "yes",
+        "detail": "Free personal tier covers noncommercial research.",
+        "sourceUrl": "https://openwaters.io/ais/pricing/"
+      },
+      "contributors": {
+        "status": "conditional",
+        "detail": "Live API and raw NMEA. Qualify with 1,000 previously unheard messages in a rolling 24 hours.",
+        "sourceUrl": "https://openwaters.io/ais/contribute/"
+      },
+      "commercial": {
+        "status": "conditional",
+        "detail": "Included within limits for qualifying stations. Paid tiers are available.",
+        "sourceUrl": "https://openwaters.io/ais/pricing/"
+      },
+      "shareElsewhere": {
+        "status": "yes",
+        "detail": "You can feed other networks with the same receptions.",
+        "sourceUrl": "https://github.com/openwatersio/aiscast/blob/main/docs/contributor-agreement.md"
+      },
+      "redistribute": {
+        "status": "conditional",
+        "detail": "Volunteer aggregate is ODbL. Follow separate partner-feed terms.",
+        "sourceUrl": "https://openwaters.io/ais/#license"
+      }
+    },
+    "receptionLicense": {
+      "detail": "CC0 public-domain dedication for individual receptions.",
+      "sourceUrl": "https://github.com/openwatersio/aiscast/blob/main/docs/contributor-agreement.md"
+    },
+    "benefitSourceUrl": "https://openwaters.io/api/ais/"
+  },
+  {
+    "id": "airframes",
+    "name": "Airframes",
+    "protocols": "HTTP, UDP, QUIC",
+    "signup": "HTTP uses a station ID. Claim UDP feeds by IP or use xng for QUIC.",
+    "benefit": "Station statistics, feeder analytics, and outage alerts.",
+    "checkedOn": "2026-12-07",
+    "setupUrl": "https://docs.airframes.io/docs/feeding/ais/",
+    "access": {
+      "free": {
+        "status": "yes",
+        "detail": "Public map and free-account REST tier. Check marine endpoint limits.",
+        "sourceUrl": "https://app.airframes.io/upgrade"
+      },
+      "research": {
+        "status": "conditional",
+        "detail": "Eligible education and nonprofit discounts. Some noncommercial projects qualify for free access.",
+        "sourceUrl": "https://app.airframes.io/upgrade"
+      },
+      "contributors": {
+        "status": "conditional",
+        "detail": "Feeder Pro unlocks after 20 feeding days in a rolling 30-day window. Station data access is available separately.",
+        "sourceUrl": "https://app.airframes.io/upgrade"
+      },
+      "commercial": {
+        "status": "conditional",
+        "detail": "Requires a plan that allows commercial use or a written agreement.",
+        "sourceUrl": "https://app.airframes.io/terms/coverage"
+      },
+      "shareElsewhere": {
+        "status": "yes",
+        "detail": "The AIS guide explicitly supports adding Airframes alongside existing feeds.",
+        "sourceUrl": "https://docs.airframes.io/docs/feeding/ais/"
+      },
+      "redistribute": {
+        "status": "conditional",
+        "detail": "Bulk redistribution or resale requires a plan that allows it or a written agreement.",
+        "sourceUrl": "https://app.airframes.io/terms/coverage"
+      }
+    },
+    "receptionLicense": {
+      "detail": "Worldwide, royalty-free, perpetual grant for use and licensing.",
+      "sourceUrl": "https://app.airframes.io/terms/coverage"
+    },
+    "benefitSourceUrl": "https://docs.airframes.io/docs/feeding/your-station/"
+  },
+  {
     "id": "ais-catcher",
     "name": "AIS-catcher Community Map",
     "protocols": "Built-in sharing or UDP",
@@ -118,52 +210,6 @@
       "sourceUrl": "https://www.aishub.net/terms"
     },
     "benefitSourceUrl": "https://www.aishub.net/join-us"
-  },
-  {
-    "id": "airframes",
-    "name": "Airframes",
-    "protocols": "HTTP, UDP, QUIC",
-    "signup": "HTTP uses a station ID. Claim UDP feeds by IP or use xng for QUIC.",
-    "benefit": "Station statistics, feeder analytics, and outage alerts.",
-    "checkedOn": "2026-12-07",
-    "setupUrl": "https://docs.airframes.io/docs/feeding/ais/",
-    "access": {
-      "free": {
-        "status": "yes",
-        "detail": "Public map and free-account REST tier. Check marine endpoint limits.",
-        "sourceUrl": "https://app.airframes.io/upgrade"
-      },
-      "research": {
-        "status": "conditional",
-        "detail": "Eligible education and nonprofit discounts. Some noncommercial projects qualify for free access.",
-        "sourceUrl": "https://app.airframes.io/upgrade"
-      },
-      "contributors": {
-        "status": "conditional",
-        "detail": "Feeder Pro unlocks after 20 feeding days in a rolling 30-day window. Station data access is available separately.",
-        "sourceUrl": "https://app.airframes.io/upgrade"
-      },
-      "commercial": {
-        "status": "conditional",
-        "detail": "Requires a plan that allows commercial use or a written agreement.",
-        "sourceUrl": "https://app.airframes.io/terms/coverage"
-      },
-      "shareElsewhere": {
-        "status": "yes",
-        "detail": "The AIS guide explicitly supports adding Airframes alongside existing feeds.",
-        "sourceUrl": "https://docs.airframes.io/docs/feeding/ais/"
-      },
-      "redistribute": {
-        "status": "conditional",
-        "detail": "Bulk redistribution or resale requires a plan that allows it or a written agreement.",
-        "sourceUrl": "https://app.airframes.io/terms/coverage"
-      }
-    },
-    "receptionLicense": {
-      "detail": "Worldwide, royalty-free, perpetual grant for use and licensing.",
-      "sourceUrl": "https://app.airframes.io/terms/coverage"
-    },
-    "benefitSourceUrl": "https://docs.airframes.io/docs/feeding/your-station/"
   },
   {
     "id": "aprs-fi",
@@ -327,52 +373,6 @@
     },
     "receptionLicense": null,
     "benefitSourceUrl": "https://www.myshiptracking.com/help-center/contributors/add-your-station"
-  },
-  {
-    "id": "open-waters-ais",
-    "name": "Open Waters AIS",
-    "protocols": "UDP, MQTT, HTTP, WebSocket",
-    "signup": "Send UDP without an account. Use a token for MQTT, HTTP, or WebSocket.",
-    "benefit": "Named station credit and per-message source and station identifiers.",
-    "checkedOn": "2026-12-07",
-    "setupUrl": "https://openwaters.io/ais/contribute/",
-    "access": {
-      "free": {
-        "status": "yes",
-        "detail": "Public map and anonymous noncommercial API. Free tokens raise limits.",
-        "sourceUrl": "https://openwaters.io/api/ais/"
-      },
-      "research": {
-        "status": "yes",
-        "detail": "Free personal tier covers noncommercial research.",
-        "sourceUrl": "https://openwaters.io/ais/pricing/"
-      },
-      "contributors": {
-        "status": "conditional",
-        "detail": "Live API and raw NMEA. Qualify with 1,000 previously unheard messages in a rolling 24 hours.",
-        "sourceUrl": "https://openwaters.io/ais/contribute/"
-      },
-      "commercial": {
-        "status": "conditional",
-        "detail": "Included within limits for qualifying stations. Paid tiers are available.",
-        "sourceUrl": "https://openwaters.io/ais/pricing/"
-      },
-      "shareElsewhere": {
-        "status": "yes",
-        "detail": "You can feed other networks with the same receptions.",
-        "sourceUrl": "https://github.com/openwatersio/aiscast/blob/main/docs/contributor-agreement.md"
-      },
-      "redistribute": {
-        "status": "conditional",
-        "detail": "Volunteer aggregate is ODbL. Follow separate partner-feed terms.",
-        "sourceUrl": "https://openwaters.io/ais/#license"
-      }
-    },
-    "receptionLicense": {
-      "detail": "CC0 public-domain dedication for individual receptions.",
-      "sourceUrl": "https://github.com/openwatersio/aiscast/blob/main/docs/contributor-agreement.md"
-    },
-    "benefitSourceUrl": "https://openwaters.io/api/ais/"
   },
   {
     "id": "radarvirtuel",

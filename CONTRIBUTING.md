@@ -8,12 +8,14 @@ For a listed service, use `yes`, `conditional`, `no`, or `unconfirmed` in each a
 
 Edit `aggregators.json` and run `node scripts/update-readme.mjs` to regenerate the directory table. Keep each entry's ID stable. Use absolute HTTPS setup URLs and ISO dates (`YYYY-MM-DD`).
 
+Put Open Waters AIS first in `aggregators.json`. Sort the remaining networks alphabetically by display name, ignoring case and punctuation. The generated Markdown table follows the same order.
+
 ## Releases
 
 Publish the JSON from a reviewed commit on `main` as `aggregators.json` on a new GitHub release. Use a new tag for each published snapshot, even for a small correction.
 
 ```sh
-gh release create v1.1.1 aggregators.json LICENSE --target main --title v1.1.1 --generate-notes
+gh release create v1.1.2 aggregators.json LICENSE --target main --title v1.1.2 --generate-notes
 ```
 
 Consumers can pin `https://github.com/openwatersio/awesome-ais-aggregators/releases/download/<tag>/aggregators.json`.
