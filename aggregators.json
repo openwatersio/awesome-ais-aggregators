@@ -3,37 +3,167 @@
     "id": "ais-catcher",
     "name": "AIS-catcher Community Map",
     "protocols": "Built-in sharing or UDP",
-    "signup": "Radio inputs can share anonymously. Get a station key for named sharing.",
-    "benefit": "Public station page and coverage statistics with a key.",
+    "signup": "Share radio reception anonymously in AIS-catcher. Register for named sharing or a UDP port.",
+    "benefit": "Named station page and coverage statistics.",
     "checkedOn": "2026-12-07",
-    "setupUrl": "https://www.aiscatcher.org/about"
+    "setupUrl": "https://www.aiscatcher.org/about",
+    "access": {
+      "free": {
+        "status": "yes",
+        "detail": "Public live map and vessel tracks.",
+        "sourceUrl": "https://www.aiscatcher.org/"
+      },
+      "research": {
+        "status": "unconfirmed"
+      },
+      "contributors": {
+        "status": "conditional",
+        "detail": "Community polling API after two weeks of stable feeding and approval.",
+        "sourceUrl": "https://www.aiscatcher.org/community-api"
+      },
+      "commercial": {
+        "status": "unconfirmed"
+      },
+      "shareElsewhere": {
+        "status": "yes",
+        "detail": "The setup guide shows community sharing alongside other outputs.",
+        "sourceUrl": "https://www.aiscatcher.org/guides"
+      },
+      "redistribute": {
+        "status": "unconfirmed"
+      }
+    },
+    "receptionLicense": null,
+    "benefitSourceUrl": "https://www.aiscatcher.org/guides/community"
   },
   {
     "id": "ais-friends",
     "name": "AIS Friends",
     "protocols": "UDP",
-    "signup": "Apply for a dedicated port.",
-    "benefit": "Station monitoring and API access for qualifying stations.",
+    "signup": "Apply for a dedicated UDP port for raw NMEA.",
+    "benefit": "Feed monitoring and outage emails. Qualifying stations unlock vessel particulars.",
     "checkedOn": "2026-12-07",
-    "setupUrl": "https://www.aisfriends.com/terms-of-use"
+    "setupUrl": "https://www.aisfriends.com/register",
+    "access": {
+      "free": {
+        "status": "yes",
+        "detail": "Public vessel map.",
+        "sourceUrl": "https://www.aisfriends.com/map"
+      },
+      "research": {
+        "status": "unconfirmed"
+      },
+      "contributors": {
+        "status": "conditional",
+        "detail": "Free live and historical API after seven days. Requires 10 vessels on average, 90% uptime, and feed quality thresholds.",
+        "sourceUrl": "https://www.aisfriends.com/terms-of-use"
+      },
+      "commercial": {
+        "status": "conditional",
+        "detail": "The contributor API is offered for business projects.",
+        "sourceUrl": "https://www.aisfriends.com/docs/api/v1"
+      },
+      "shareElsewhere": {
+        "status": "unconfirmed"
+      },
+      "redistribute": {
+        "status": "unconfirmed"
+      }
+    },
+    "receptionLicense": null,
+    "benefitSourceUrl": "https://www.aisfriends.com/terms-of-use"
   },
   {
     "id": "aishub",
     "name": "AISHub",
     "protocols": "UDP",
     "signup": "Apply with an operational receiver. AISHub sends the connection details.",
-    "benefit": "Station statistics and API access to combined data for qualifying stations.",
+    "benefit": "Station statistics and access to the member map.",
     "checkedOn": "2026-12-07",
-    "setupUrl": "https://www.aishub.net/join-us"
+    "setupUrl": "https://www.aishub.net/join-us",
+    "access": {
+      "free": {
+        "status": "yes",
+        "detail": "Public coverage map. The network API is for qualifying stations.",
+        "sourceUrl": "https://www.aishub.net/coverage"
+      },
+      "research": {
+        "status": "yes",
+        "detail": "Research permitted. Public work needs attribution.",
+        "sourceUrl": "https://www.aishub.net/terms"
+      },
+      "contributors": {
+        "status": "conditional",
+        "detail": "One request per minute for qualifying stations. Requires 10 vessels on average, 90% uptime, and feed quality thresholds.",
+        "sourceUrl": "https://www.aishub.net/join-us"
+      },
+      "commercial": {
+        "status": "conditional",
+        "detail": "Attribution is required when customers see data or derived work.",
+        "sourceUrl": "https://www.aishub.net/terms"
+      },
+      "shareElsewhere": {
+        "status": "yes",
+        "detail": "You keep your rights and may share elsewhere.",
+        "sourceUrl": "https://www.aishub.net/terms"
+      },
+      "redistribute": {
+        "status": "no",
+        "detail": "Current terms prohibit passing on raw messages, positions, and tracks. Existing members switch to these terms on 1 January 2027.",
+        "sourceUrl": "https://www.aishub.net/terms"
+      }
+    },
+    "receptionLicense": {
+      "detail": "Nonexclusive grant. The provider can continue using previously contributed data.",
+      "sourceUrl": "https://www.aishub.net/terms"
+    },
+    "benefitSourceUrl": "https://www.aishub.net/join-us"
   },
   {
     "id": "airframes",
     "name": "Airframes",
     "protocols": "HTTP, UDP, QUIC",
-    "signup": "Choose a station ID for HTTP, claim a UDP station by IP, or use xng for QUIC.",
-    "benefit": "Station counts and vessel tracks on Airframes maps.",
+    "signup": "HTTP uses a station ID. Claim UDP feeds by IP or use xng for QUIC.",
+    "benefit": "Station statistics, feeder analytics, and outage alerts.",
     "checkedOn": "2026-12-07",
-    "setupUrl": "https://docs.airframes.io/docs/feeding/ais/"
+    "setupUrl": "https://docs.airframes.io/docs/feeding/ais/",
+    "access": {
+      "free": {
+        "status": "yes",
+        "detail": "Public map and free-account REST tier. Check marine endpoint limits.",
+        "sourceUrl": "https://app.airframes.io/upgrade"
+      },
+      "research": {
+        "status": "conditional",
+        "detail": "Eligible education and nonprofit discounts. Some noncommercial projects qualify for free access.",
+        "sourceUrl": "https://app.airframes.io/upgrade"
+      },
+      "contributors": {
+        "status": "conditional",
+        "detail": "Feeder Pro unlocks after 20 feeding days in a rolling 30-day window. Station data access is available separately.",
+        "sourceUrl": "https://app.airframes.io/upgrade"
+      },
+      "commercial": {
+        "status": "conditional",
+        "detail": "Requires a plan that allows commercial use or a written agreement.",
+        "sourceUrl": "https://app.airframes.io/terms/coverage"
+      },
+      "shareElsewhere": {
+        "status": "yes",
+        "detail": "The AIS guide explicitly supports adding Airframes alongside existing feeds.",
+        "sourceUrl": "https://docs.airframes.io/docs/feeding/ais/"
+      },
+      "redistribute": {
+        "status": "conditional",
+        "detail": "Bulk redistribution or resale requires a plan that allows it or a written agreement.",
+        "sourceUrl": "https://app.airframes.io/terms/coverage"
+      }
+    },
+    "receptionLicense": {
+      "detail": "Worldwide, royalty-free, perpetual grant for use and licensing.",
+      "sourceUrl": "https://app.airframes.io/terms/coverage"
+    },
+    "benefitSourceUrl": "https://docs.airframes.io/docs/feeding/your-station/"
   },
   {
     "id": "aprs-fi",
@@ -42,53 +172,207 @@
     "signup": "Create an account and get your AIS password.",
     "benefit": "Public station listing and receiver statistics if you add a station location.",
     "checkedOn": "2026-12-07",
-    "setupUrl": "https://fi.aprs.fi/page/ais_feeding"
+    "setupUrl": "https://en.aprs.fi/page/ais_feeding",
+    "access": {
+      "free": {
+        "status": "yes",
+        "detail": "Public map and an account-based API with usage limits.",
+        "sourceUrl": "https://aprs.fi/page/api"
+      },
+      "research": {
+        "status": "unconfirmed"
+      },
+      "contributors": {
+        "status": "unconfirmed"
+      },
+      "commercial": {
+        "status": "conditional",
+        "detail": "Paid apps need a revenue-sharing agreement. Ads covering hosting costs are allowed.",
+        "sourceUrl": "https://aprs.fi/page/api"
+      },
+      "shareElsewhere": {
+        "status": "yes",
+        "detail": "ShipPlotter can send to aprs.fi in either server slot.",
+        "sourceUrl": "https://en.aprs.fi/page/ais_feeding"
+      },
+      "redistribute": {
+        "status": "no",
+        "detail": "The API terms prohibit copying the dataset or using it for archival collection.",
+        "sourceUrl": "https://aprs.fi/page/api"
+      }
+    },
+    "receptionLicense": {
+      "detail": "ShipPlotter’s lowercase share ID permits web redistribution. Broader terms are unconfirmed.",
+      "sourceUrl": "https://en.aprs.fi/page/ais_feeding"
+    },
+    "benefitSourceUrl": "https://en.aprs.fi/page/ais_feeding"
   },
   {
     "id": "boat-beacon",
     "name": "Boat Beacon",
     "protocols": "UDP",
     "signup": "Use the shared port or ask Pocket Mariner for a dedicated port.",
-    "benefit": "A dedicated port lets you view your own station’s live data.",
+    "benefit": "Dedicated port and live station page on request. Approved hosts may receive equipment and apps.",
     "checkedOn": "2026-12-07",
-    "setupUrl": "https://pocketmariner.com/ais-ship-tracking/cover-your-area/set-up-and-ais-shore-station/"
-  },
-  {
-    "id": "hpradar",
-    "name": "HPRadar",
-    "protocols": "UDP (reported)",
-    "signup": "The docker-shipfeeder guide lists an output. Current provider signup details are unconfirmed.",
-    "benefit": "Unknown.",
-    "needsVerification": true,
-    "checkedOn": "2026-12-07",
-    "setupUrl": "https://github.com/sdr-enthusiasts/docker-shipfeeder"
+    "setupUrl": "https://pocketmariner.com/ais-ship-tracking/cover-your-area/set-up-and-ais-shore-station/",
+    "access": {
+      "free": {
+        "status": "yes",
+        "detail": "Free Boat Watch app. Boat Beacon is sold separately.",
+        "sourceUrl": "https://pocketmariner.com/mobile-navigation-ship-tracking-apps/"
+      },
+      "research": {
+        "status": "conditional",
+        "detail": "Historical data licensing and project inquiries. Academic terms are unconfirmed.",
+        "sourceUrl": "https://pocketmariner.com/commercial-services/aiswatch/fleetwatch/"
+      },
+      "contributors": {
+        "status": "unconfirmed"
+      },
+      "commercial": {
+        "status": "conditional",
+        "detail": "Live and historical data licenses are quoted separately.",
+        "sourceUrl": "https://pocketmariner.com/commercial-services/aiswatch/fleetwatch/"
+      },
+      "shareElsewhere": {
+        "status": "yes",
+        "detail": "Place an additional output alongside your existing setup.",
+        "sourceUrl": "https://pocketmariner.com/ais-ship-tracking/cover-your-area/set-up-and-ais-shore-station/"
+      },
+      "redistribute": {
+        "status": "unconfirmed"
+      }
+    },
+    "receptionLicense": null,
+    "benefitSourceUrl": "https://pocketmariner.com/ais-ship-tracking/cover-your-area/set-up-and-ais-shore-station/how-to-setup-a-pocket-mariner-ais-station/"
   },
   {
     "id": "marinetraffic",
     "name": "MarineTraffic",
-    "protocols": "UDP",
+    "protocols": "UDP or TCP",
     "signup": "Create an account and add a receiving station for a unique port.",
-    "benefit": "Public station page and reception statistics.",
+    "benefit": "Public station statistics and plan upgrades based on station availability.",
     "checkedOn": "2026-12-07",
-    "setupUrl": "https://support.marinetraffic.com/en/articles/9552981-how-to-add-your-ais-station-and-share-data"
+    "setupUrl": "https://support.marinetraffic.com/en/articles/9552981-how-to-add-your-ais-station-and-share-data",
+    "access": {
+      "free": {
+        "status": "yes",
+        "detail": "Free coastal viewing and a five-vessel watchlist.",
+        "sourceUrl": "https://www.marinetraffic.com/en/online-services/plans/individuals"
+      },
+      "research": {
+        "status": "conditional",
+        "detail": "Kpler takes research project and academic inquiries.",
+        "sourceUrl": "https://www.kpler.com/ko/research-projects/bigdataocean"
+      },
+      "contributors": {
+        "status": "conditional",
+        "detail": "Selected areas or vessels by arrangement. Raw NMEA push is for personal use and roughly matches what you send.",
+        "sourceUrl": "https://support.marinetraffic.com/en/articles/9552990-as-an-active-ais-partner-can-i-get-ais-data"
+      },
+      "commercial": {
+        "status": "conditional",
+        "detail": "Commercial API and feeds are licensed separately from the personal-use contributor feed.",
+        "sourceUrl": "https://www.kpler.com/product/maritime/data-services"
+      },
+      "shareElsewhere": {
+        "status": "conditional",
+        "detail": "You can share from your own equipment. Provider-supplied hardware has separate terms.",
+        "sourceUrl": "https://support.marinetraffic.com/en/articles/9552986-will-i-be-able-to-share-my-data-with-other-services"
+      },
+      "redistribute": {
+        "status": "conditional",
+        "detail": "Standard business terms restrict third-party sharing. Check your order for any additional rights.",
+        "sourceUrl": "https://www.marinetraffic.com/js/p/business-terms-and-conditions"
+      }
+    },
+    "receptionLicense": null,
+    "benefitSourceUrl": "https://support.marinetraffic.com/en/articles/9552976-what-benefits-do-i-get-as-an-ais-partner"
   },
   {
     "id": "myshiptracking",
     "name": "MyShipTracking",
     "protocols": "UDP or TCP",
     "signup": "Create a free account and add a station to receive a dedicated port.",
-    "benefit": "Chief Officer account and station monitoring.",
+    "benefit": "Chief Officer account, station monitoring, and forwarding of your own feed.",
     "checkedOn": "2026-12-07",
-    "setupUrl": "https://www.myshiptracking.com/help-center/contributors/add-your-station"
+    "setupUrl": "https://www.myshiptracking.com/help-center/contributors/add-your-station",
+    "access": {
+      "free": {
+        "status": "yes",
+        "detail": "Free map plan. API trial terms are published separately.",
+        "sourceUrl": "https://www.myshiptracking.com/pricing/contributors"
+      },
+      "research": {
+        "status": "unconfirmed"
+      },
+      "contributors": {
+        "status": "unconfirmed"
+      },
+      "commercial": {
+        "status": "conditional",
+        "detail": "Commercial API plans cover internal integration.",
+        "sourceUrl": "https://api.myshiptracking.com/docs/terms"
+      },
+      "shareElsewhere": {
+        "status": "yes",
+        "detail": "The station settings can forward your own feed to another destination.",
+        "sourceUrl": "https://www.myshiptracking.com/help-center/contributors/add-your-station"
+      },
+      "redistribute": {
+        "status": "no",
+        "detail": "Standard API terms prohibit sharing or republishing API data to third parties.",
+        "sourceUrl": "https://api.myshiptracking.com/docs/terms"
+      }
+    },
+    "receptionLicense": null,
+    "benefitSourceUrl": "https://www.myshiptracking.com/help-center/contributors/add-your-station"
   },
   {
     "id": "open-waters-ais",
     "name": "Open Waters AIS",
-    "protocols": "UDP, MQTT, HTTP",
-    "signup": "Send UDP without an account. Use a station token for MQTT or HTTP.",
-    "benefit": "Qualifying stations get higher API limits and commercial access within those limits.",
+    "protocols": "UDP, MQTT, HTTP, WebSocket",
+    "signup": "Send UDP without an account. Use a token for MQTT, HTTP, or WebSocket.",
+    "benefit": "Named station credit and per-message source and station identifiers.",
     "checkedOn": "2026-12-07",
-    "setupUrl": "https://openwaters.io/ais/contribute/"
+    "setupUrl": "https://openwaters.io/ais/contribute/",
+    "access": {
+      "free": {
+        "status": "yes",
+        "detail": "Public map and anonymous noncommercial API. Free tokens raise limits.",
+        "sourceUrl": "https://openwaters.io/api/ais/"
+      },
+      "research": {
+        "status": "yes",
+        "detail": "Free personal tier covers noncommercial research.",
+        "sourceUrl": "https://openwaters.io/ais/pricing/"
+      },
+      "contributors": {
+        "status": "conditional",
+        "detail": "Live API and raw NMEA. Qualify with 1,000 previously unheard messages in a rolling 24 hours.",
+        "sourceUrl": "https://openwaters.io/ais/contribute/"
+      },
+      "commercial": {
+        "status": "conditional",
+        "detail": "Included within limits for qualifying stations. Paid tiers are available.",
+        "sourceUrl": "https://openwaters.io/ais/pricing/"
+      },
+      "shareElsewhere": {
+        "status": "yes",
+        "detail": "You can feed other networks with the same receptions.",
+        "sourceUrl": "https://github.com/openwatersio/aiscast/blob/main/docs/contributor-agreement.md"
+      },
+      "redistribute": {
+        "status": "conditional",
+        "detail": "Volunteer aggregate is ODbL. Follow separate partner-feed terms.",
+        "sourceUrl": "https://openwaters.io/ais/#license"
+      }
+    },
+    "receptionLicense": {
+      "detail": "CC0 public-domain dedication for individual receptions.",
+      "sourceUrl": "https://github.com/openwatersio/aiscast/blob/main/docs/contributor-agreement.md"
+    },
+    "benefitSourceUrl": "https://openwaters.io/api/ais/"
   },
   {
     "id": "radarvirtuel",
@@ -97,16 +381,66 @@
     "signup": "Find your station ID and request activation.",
     "benefit": "Dedicated station page with reception charts.",
     "checkedOn": "2026-12-07",
-    "setupUrl": "https://radarvirtuel.com/contribute"
+    "setupUrl": "https://radarvirtuel.com/contribute",
+    "access": {
+      "free": {
+        "status": "yes",
+        "detail": "The public tracking map has a marine AIS overlay.",
+        "sourceUrl": "https://radarvirtuel.com/"
+      },
+      "research": {
+        "status": "unconfirmed"
+      },
+      "contributors": {
+        "status": "unconfirmed"
+      },
+      "commercial": {
+        "status": "unconfirmed"
+      },
+      "shareElsewhere": {
+        "status": "yes",
+        "detail": "The operator explicitly supports parallel AIS feeds.",
+        "sourceUrl": "https://radarvirtuel.com/contribute"
+      },
+      "redistribute": {
+        "status": "unconfirmed"
+      }
+    },
+    "receptionLicense": null,
+    "benefitSourceUrl": "https://radarvirtuel.com/contribute"
   },
   {
     "id": "sdrmap",
     "name": "SDRMap",
-    "protocols": "HTTP via AIS-catcher",
+    "protocols": "HTTPS via AIS-catcher",
     "signup": "Request a station name and credentials by email.",
-    "benefit": "Contributor benefits are unspecified in the feeding guide.",
+    "benefit": "Public station status and reception graphs.",
     "checkedOn": "2026-12-07",
-    "setupUrl": "https://github.com/sdrmap/docs/wiki/2.1-Feeding"
+    "setupUrl": "https://github.com/sdrmap/docs/wiki/2.1-Feeding",
+    "access": {
+      "free": {
+        "status": "yes",
+        "detail": "Public map and station status.",
+        "sourceUrl": "https://sdrmap.org/"
+      },
+      "research": {
+        "status": "unconfirmed"
+      },
+      "contributors": {
+        "status": "unconfirmed"
+      },
+      "commercial": {
+        "status": "unconfirmed"
+      },
+      "shareElsewhere": {
+        "status": "unconfirmed"
+      },
+      "redistribute": {
+        "status": "unconfirmed"
+      }
+    },
+    "receptionLicense": null,
+    "benefitSourceUrl": "https://sdrmap.org/"
   },
   {
     "id": "shipfinder",
@@ -115,43 +449,189 @@
     "signup": "Use the shared port. Contacting ShipFinder is optional.",
     "benefit": "Contributors can ask for free apps.",
     "checkedOn": "2026-12-07",
-    "setupUrl": "https://shipfinder.co/about/coverage/"
+    "setupUrl": "https://shipfinder.co/about/coverage/",
+    "access": {
+      "free": {
+        "status": "yes",
+        "detail": "Free web map and Lite app.",
+        "sourceUrl": "https://my.pinkfroot.com/page/shipfinder-co"
+      },
+      "research": {
+        "status": "unconfirmed"
+      },
+      "contributors": {
+        "status": "unconfirmed"
+      },
+      "commercial": {
+        "status": "unconfirmed"
+      },
+      "shareElsewhere": {
+        "status": "yes",
+        "detail": "The provider documents stations sharing with other networks too. Forward your own reception.",
+        "sourceUrl": "https://my.pinkfroot.com/page/ship-and-plane-finder-faqs"
+      },
+      "redistribute": {
+        "status": "unconfirmed"
+      }
+    },
+    "receptionLicense": null,
+    "benefitSourceUrl": "https://shipfinder.co/about/coverage/"
   },
   {
     "id": "shippingexplorer",
     "name": "ShippingExplorer",
-    "protocols": "Ask the provider",
-    "signup": "Contact ShippingExplorer for feed settings.",
-    "benefit": "Personal ShippingExplorer license.",
+    "protocols": "Unconfirmed",
+    "signup": "Contact ShippingExplorer for settings. The provider lists Ship Plotter and AISMon.",
+    "benefit": "Personal full-access license for contributors. Equipment is available in selected coverage gaps.",
     "checkedOn": "2026-12-07",
-    "setupUrl": "https://www.shippingexplorer.net/en/freeaccess"
+    "setupUrl": "https://www.shippingexplorer.net/en/freeaccess",
+    "access": {
+      "free": {
+        "status": "yes",
+        "detail": "Free web map. Guest positions can be delayed.",
+        "sourceUrl": "https://www.shippingexplorer.net/en/map"
+      },
+      "research": {
+        "status": "unconfirmed"
+      },
+      "contributors": {
+        "status": "unconfirmed"
+      },
+      "commercial": {
+        "status": "conditional",
+        "detail": "Website materials are for personal use. Separate commercial or company subscriptions are available.",
+        "sourceUrl": "https://www.shippingexplorer.net/en/pricing"
+      },
+      "shareElsewhere": {
+        "status": "unconfirmed"
+      },
+      "redistribute": {
+        "status": "no",
+        "detail": "Website terms prohibit public redistribution of site materials. Separate data contracts are unconfirmed.",
+        "sourceUrl": "https://www.shippingexplorer.net/en/register"
+      }
+    },
+    "receptionLicense": null,
+    "benefitSourceUrl": "https://www.shippingexplorer.net/en/freeaccess"
   },
   {
     "id": "shipxplorer",
     "name": "ShipXplorer",
     "protocols": "UDP or SXFeeder",
     "signup": "Request a UDP port or claim a linked receiver with a sharing key.",
-    "benefit": "Business membership with a claimed receiver.",
+    "benefit": "Business subscription for contributors, including manual vessel track exports and station stats.",
     "checkedOn": "2026-12-07",
-    "setupUrl": "https://www.shipxplorer.com/addcoverage"
+    "setupUrl": "https://www.shipxplorer.com/addcoverage",
+    "access": {
+      "free": {
+        "status": "yes",
+        "detail": "Free Basic map with session, watchlist, and history limits.",
+        "sourceUrl": "https://www.shipxplorer.com/subscribe"
+      },
+      "research": {
+        "status": "unconfirmed"
+      },
+      "contributors": {
+        "status": "unconfirmed"
+      },
+      "commercial": {
+        "status": "conditional",
+        "detail": "Business web tools are available to contributors and paid customers. Commercial reuse of exports is unconfirmed.",
+        "sourceUrl": "https://www.shipxplorer.com/sharing-data"
+      },
+      "shareElsewhere": {
+        "status": "yes",
+        "detail": "The operator documents adding ShipXplorer as another output in AIS Dispatcher.",
+        "sourceUrl": "https://www.shipxplorer.com/blog/how-to-share-ais-data-to-shipxplorer-with-ais-dispatcher"
+      },
+      "redistribute": {
+        "status": "unconfirmed"
+      }
+    },
+    "receptionLicense": null,
+    "benefitSourceUrl": "https://www.shipxplorer.com/subscribe"
   },
   {
     "id": "vesselfinder",
     "name": "VesselFinder",
-    "protocols": "UDP",
-    "signup": "Apply with your equipment and location. VesselFinder sends forwarding settings.",
-    "benefit": "Premium account and public station page.",
+    "protocols": "Unconfirmed",
+    "signup": "Apply with equipment and location. VesselFinder sends the host, port, and forwarding settings.",
+    "benefit": "Premium account, public station page, outage alerts, and an embeddable map.",
     "checkedOn": "2026-12-07",
-    "setupUrl": "https://stations.vesselfinder.com/become-partner"
+    "setupUrl": "https://stations.vesselfinder.com/become-partner",
+    "access": {
+      "free": {
+        "status": "yes",
+        "detail": "Limited free web access. The separate API offers a trial on request.",
+        "sourceUrl": "https://api.vesselfinder.com/docs/faq.html"
+      },
+      "research": {
+        "status": "conditional",
+        "detail": "Historical AIS data is quoted on request. Dedicated research pricing is unconfirmed.",
+        "sourceUrl": "https://www.vesselfinder.com/historical-ais-data"
+      },
+      "contributors": {
+        "status": "no",
+        "detail": "Complimentary Premium covers web access. VesselFinder sells API access separately.",
+        "sourceUrl": "https://www.vesselfinder.com/get-premium"
+      },
+      "commercial": {
+        "status": "conditional",
+        "detail": "Internal business use is subject to your plan. External or third-party use requires written permission.",
+        "sourceUrl": "https://www.vesselfinder.com/terms"
+      },
+      "shareElsewhere": {
+        "status": "unconfirmed"
+      },
+      "redistribute": {
+        "status": "no",
+        "detail": "Standard terms prohibit external redistribution without written permission.",
+        "sourceUrl": "https://www.vesselfinder.com/terms"
+      }
+    },
+    "receptionLicense": {
+      "detail": "Worldwide, royalty-free, transferable and sublicensable grant, including commercial use.",
+      "sourceUrl": "https://www.vesselfinder.com/terms"
+    },
+    "benefitSourceUrl": "https://stations.vesselfinder.com/become-partner"
   },
   {
     "id": "vesseltracker",
     "name": "VesselTracker",
-    "protocols": "UDP or TCP (reported)",
-    "signup": "Contact the antenna partner team to confirm how to connect your receiver.",
-    "benefit": "Antenna partner program. Confirm eligibility with the provider.",
-    "needsVerification": true,
+    "protocols": "Unconfirmed",
+    "signup": "Contact the antenna team with your equipment, or apply to host a receiver.",
+    "benefit": "Approved hosts get a Coastal account, local browser view, kit, and technical support.",
     "checkedOn": "2026-12-07",
-    "setupUrl": "https://www.vesseltracker.com/de/static/antenna-partner.html"
+    "setupUrl": "https://vtweb.vtprod.vesseltracker.com/en/static/antenna-partner.html",
+    "access": {
+      "free": {
+        "status": "yes",
+        "detail": "Free Community Account with limited terrestrial vessel coverage.",
+        "sourceUrl": "https://vtweb.vtprod.vesseltracker.com/en/products/onlineAccounts.html"
+      },
+      "research": {
+        "status": "conditional",
+        "detail": "Request specific research access or a historical-data quote.",
+        "sourceUrl": "https://vtweb.vtprod.vesseltracker.com/en/static/terms-of-use.html"
+      },
+      "contributors": {
+        "status": "unconfirmed"
+      },
+      "commercial": {
+        "status": "conditional",
+        "detail": "Paid data services cover internal business use. Product development and commercialization require prior permission.",
+        "sourceUrl": "https://vtweb.vtprod.vesseltracker.com/en/static/terms.html"
+      },
+      "shareElsewhere": {
+        "status": "unconfirmed"
+      },
+      "redistribute": {
+        "status": "no",
+        "detail": "Standard contract restricts third-party distribution without prior written permission.",
+        "sourceUrl": "https://vtweb.vtprod.vesseltracker.com/en/static/terms.html"
+      }
+    },
+    "receptionLicense": null,
+    "benefitSourceUrl": "https://vtweb.vtprod.vesseltracker.com/en/static/antenna-partner.html"
   }
 ]
