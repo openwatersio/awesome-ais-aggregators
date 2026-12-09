@@ -68,7 +68,7 @@
     "setupUrl": "https://docs.airframes.io/docs/feeding/ais/",
     "access": {
       "free": {
-        "status": "yes",
+        "status": "conditional",
         "detail": "Public map and free-account REST tier. Check marine endpoint limits.",
         "sourceUrl": "https://app.airframes.io/upgrade"
       },
@@ -122,7 +122,7 @@
     "setupUrl": "https://www.aiscatcher.org/about",
     "access": {
       "free": {
-        "status": "yes",
+        "status": "conditional",
         "detail": "Public live map and vessel tracks.",
         "sourceUrl": "https://www.aiscatcher.org/"
       },
@@ -167,7 +167,7 @@
     "setupUrl": "https://www.aisfriends.com/register",
     "access": {
       "free": {
-        "status": "yes",
+        "status": "conditional",
         "detail": "Public vessel map.",
         "sourceUrl": "https://www.aisfriends.com/map"
       },
@@ -209,7 +209,7 @@
     "setupUrl": "https://www.aishub.net/join-us",
     "access": {
       "free": {
-        "status": "yes",
+        "status": "conditional",
         "detail": "Public coverage map. The network API is for qualifying stations.",
         "sourceUrl": "https://www.aishub.net/coverage"
       },
@@ -268,7 +268,7 @@
     "setupUrl": "https://en.aprs.fi/page/ais_feeding",
     "access": {
       "free": {
-        "status": "yes",
+        "status": "conditional",
         "detail": "Public map and an account-based API with usage limits.",
         "sourceUrl": "https://aprs.fi/page/api"
       },
@@ -318,7 +318,7 @@
     "setupUrl": "https://pocketmariner.com/ais-ship-tracking/cover-your-area/set-up-and-ais-shore-station/",
     "access": {
       "free": {
-        "status": "yes",
+        "status": "conditional",
         "detail": "Free Boat Watch app. Boat Beacon is sold separately.",
         "sourceUrl": "https://pocketmariner.com/mobile-navigation-ship-tracking-apps/"
       },
@@ -421,7 +421,7 @@
     "setupUrl": "https://www.myshiptracking.com/help-center/contributors/add-your-station",
     "access": {
       "free": {
-        "status": "yes",
+        "status": "conditional",
         "detail": "Free map plan. API trial terms are published separately.",
         "sourceUrl": "https://www.myshiptracking.com/pricing/contributors"
       },
@@ -510,7 +510,7 @@
     "setupUrl": "https://radarvirtuel.com/contribute",
     "access": {
       "free": {
-        "status": "yes",
+        "status": "conditional",
         "detail": "The public tracking map has a marine AIS overlay.",
         "sourceUrl": "https://radarvirtuel.com/"
       },
@@ -550,7 +550,7 @@
     "setupUrl": "https://github.com/sdrmap/docs/wiki/2.1-Feeding",
     "access": {
       "free": {
-        "status": "yes",
+        "status": "conditional",
         "detail": "Public map and station status.",
         "sourceUrl": "https://sdrmap.org/"
       },
@@ -594,7 +594,7 @@
     "setupUrl": "https://shipfinder.co/about/coverage/",
     "access": {
       "free": {
-        "status": "yes",
+        "status": "conditional",
         "detail": "Free web map and Lite app.",
         "sourceUrl": "https://my.pinkfroot.com/page/shipfinder-co"
       },
@@ -637,7 +637,7 @@
     "setupUrl": "https://www.shippingexplorer.net/en/freeaccess",
     "access": {
       "free": {
-        "status": "yes",
+        "status": "conditional",
         "detail": "Free web map. Guest positions can be delayed.",
         "sourceUrl": "https://www.shippingexplorer.net/en/map"
       },
@@ -682,7 +682,7 @@
     "setupUrl": "https://www.shipxplorer.com/addcoverage",
     "access": {
       "free": {
-        "status": "yes",
+        "status": "conditional",
         "detail": "Free Basic map with session, watchlist, and history limits.",
         "sourceUrl": "https://www.shipxplorer.com/subscribe"
       },
@@ -727,7 +727,7 @@
     "setupUrl": "https://stations.vesselfinder.com/become-partner",
     "access": {
       "free": {
-        "status": "yes",
+        "status": "conditional",
         "detail": "Limited free web access. The separate API offers a trial on request.",
         "sourceUrl": "https://api.vesselfinder.com/docs/faq.html"
       },
@@ -784,7 +784,7 @@
     "setupUrl": "https://vtweb.vtprod.vesseltracker.com/en/static/antenna-partner.html",
     "access": {
       "free": {
-        "status": "yes",
+        "status": "conditional",
         "detail": "Free Community Account with limited terrestrial vessel coverage.",
         "sourceUrl": "https://vtweb.vtprod.vesseltracker.com/en/products/onlineAccounts.html"
       },

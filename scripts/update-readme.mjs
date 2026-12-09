@@ -12,7 +12,7 @@ const headings = [
   "Network",
   "Ownership",
   "Feed method & signup",
-  "Free access",
+  "Free Access",
   "Research access",
   "Contributor API or feed",
   "Raw NMEA stream",
@@ -57,13 +57,13 @@ const readme = `# Awesome AIS Aggregators
 
 Where to send data from your AIS receiver. Compare feed methods, signup steps, and what you get back for contributing.
 
-[Report a correction](https://github.com/openwatersio/awesome-ais-aggregators/issues/new?template=ais-aggregator.yml) · [Directory JSON](aggregators.json) · [Versioned downloads](https://github.com/openwatersio/awesome-ais-aggregators/releases) · [Contributing](CONTRIBUTING.md)
+[Browse the directory](https://openwatersio.github.io/awesome-ais-aggregators/) · [Report a correction](https://github.com/openwatersio/awesome-ais-aggregators/issues/new?template=ais-aggregator.yml) · [Directory JSON](aggregators.json) · [Versioned downloads](https://github.com/openwatersio/awesome-ais-aggregators/releases) · [Contributing](CONTRIBUTING.md)
 
 ${row(headings)}
 ${row(headings.map(() => "---"))}
 ${rows.join("\n")}
 
-Free access describes what you can use without feeding or paying. Raw NMEA stream means network data sent back to contributors, not your own feed forwarded. Track history is how far back you can see a vessel's past positions. Unconfirmed means we could not verify the answer in public documentation. Verification dates are in the JSON.
+Free Access describes what you can use without feeding or paying. A Yes rating also requires Raw NMEA access that is at least conditional. Raw NMEA stream means network data sent back to contributors, not your own feed forwarded. Track history is how far back you can see a vessel's past positions. Unconfirmed means we could not verify the answer in public documentation. Verification dates are in the JSON.
 
 ## Acquired or closed
 

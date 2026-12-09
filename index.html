@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare AIS networks that accept receiver feeds, from setup and protocols to contributor access and data rights.">
+  <title>Awesome AIS Aggregators</title>
+  <link rel="stylesheet" href="./site/directory.css">
+  <script type="module" src="./site/directory.mjs"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container masthead">
+      <a class="brand" href="https://openwaters.io/ais/"><span class="brand-mark" aria-hidden="true"></span>Open Waters</a>
+      <nav aria-label="Repository">
+        <a class="nav-link" href="./aggregators.json">Directory JSON</a>
+        <a class="button" href="https://github.com/openwatersio/awesome-ais-aggregators">View on GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-labelledby="title">
+      <h1 id="title">Awesome AIS<br>Aggregators</h1>
+      <p>Find a home for your AIS receiver feed. Compare setup, contributor access, and data rights across networks.</p>
+    </section>
+
+    <section class="directory" aria-labelledby="active-title">
+      <div class="section-heading">
+        <h2 id="active-title">Active networks</h2>
+        <a class="nav-link" href="#former">Acquired or closed ↓</a>
+      </div>
+      <div id="active"></div>
+    </section>
+
+    <section class="directory" id="former" aria-labelledby="former-title">
+      <div class="section-heading">
+        <h2 id="former-title">Acquired or closed</h2>
+      </div>
+      <p>Check where your data goes if you still feed one of these networks.</p>
+      <div id="former-table"></div>
+    </section>
+
+    <p id="load-error" hidden>Couldn’t load the directory. <a href="https://github.com/openwatersio/awesome-ais-aggregators#readme">Open the directory on GitHub</a>.</p>
+    <noscript><p><a href="https://github.com/openwatersio/awesome-ais-aggregators#readme">Read the directory on GitHub</a> or enable JavaScript to use the filters.</p></noscript>
+  </main>
+
+  <footer class="container">
+    <p>Maintained by Open Waters with corrections from receiver operators and providers.</p>
+    <a class="button" href="https://github.com/openwatersio/awesome-ais-aggregators/issues/new?template=ais-aggregator.yml">Report a correction <span aria-hidden="true">↗</span></a>
+  </footer>
+</body>
+</html>
