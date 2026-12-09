@@ -1,0 +1,38 @@
+[
+  {
+    "id": "aisstream",
+    "name": "aisstream.io",
+    "status": "closing",
+    "date": "2026-12",
+    "detail": "Sign-ups and new API keys are disabled. The operator is seeking someone to take over its assets.",
+    "successor": null,
+    "sourceUrl": "https://github.com/aisstream/issues/issues/384"
+  },
+  {
+    "id": "exactearth",
+    "name": "exactEarth",
+    "status": "acquired",
+    "date": "2021-11-30",
+    "detail": "Satellite AIS provider. Spire Global completed the acquisition.",
+    "successor": "Spire Global",
+    "sourceUrl": "https://spire.com/press-release/spire-global-inc-completes-acquisition-of-exactearth-ltd/"
+  },
+  {
+    "id": "fleetmon",
+    "name": "FleetMon",
+    "status": "closed",
+    "date": "2023-03-13",
+    "detail": "MarineTraffic acquired FleetMon, then Kpler acquired both. FleetMon merged into MarineTraffic and its domain no longer resolves.",
+    "successor": "MarineTraffic (Kpler)",
+    "sourceUrl": "https://www.kpler.com/blog/kpler-acquires-marinetraffic-and-fleetmon-for-maritime-sector-expansion"
+  },
+  {
+    "id": "spire-maritime",
+    "name": "Spire Maritime",
+    "status": "acquired",
+    "date": "2025-04-25",
+    "detail": "Satellite AIS business, including the former exactEarth. Kpler completed the acquisition. Spire kept its satellites.",
+    "successor": "Kpler",
+    "sourceUrl": "https://kpler.com/blog/kpler-completes-acquisition-of-spire-maritime-strengthening-maritime-intelligence-capabilities"
+  }
+]

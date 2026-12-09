@@ -4,12 +4,19 @@ const entries = JSON.parse(
   readFileSync(new URL("../aggregators.json", import.meta.url), "utf8"),
 );
 
+const former = JSON.parse(
+  readFileSync(new URL("../former-aggregators.json", import.meta.url), "utf8"),
+);
+
 const headings = [
   "Network",
+  "Ownership",
   "Feed method & signup",
   "Free access",
   "Research access",
   "Contributor API or feed",
+  "Raw NMEA stream",
+  "Track history",
   "Commercial use",
   "Your data rights",
   "Redistribute network data",
@@ -29,12 +36,16 @@ const status = ({ status, detail, sourceUrl }) =>
 const rows = entries.map((entry) => {
   const { free, research, contributors, commercial, shareElsewhere, redistribute } = entry.access;
   const license = entry.receptionLicense;
+  const noted = (value) => value ? link(value.detail, value.sourceUrl) : "Unconfirmed";
   return row([
     entry.name,
+    noted(entry.ownership),
     [entry.protocols, entry.signup, link("Setup", entry.setupUrl)].join("<br>"),
     status(free),
     status(research),
     status(contributors),
+    status(entry.rawNmea),
+    noted(entry.trackHistory),
     status(commercial),
     `Share elsewhere<br>${status(shareElsewhere)}<br>Reception license · ${license ? link(license.detail, license.sourceUrl) : "Unconfirmed"}`,
     status(redistribute),
@@ -52,9 +63,23 @@ ${row(headings)}
 ${row(headings.map(() => "---"))}
 ${rows.join("\n")}
 
-Free access describes what you can use without feeding or paying. Unconfirmed means we could not verify the answer in public documentation. Verification dates are in the JSON.
+Free access describes what you can use without feeding or paying. Raw NMEA stream means network data sent back to contributors, not your own feed forwarded. Track history is how far back you can see a vessel's past positions. Unconfirmed means we could not verify the answer in public documentation. Verification dates are in the JSON.
 
-The [community AIS aggregators spreadsheet](https://docs.google.com/spreadsheets/d/1W9uuuS2tGHcNENm7Ze3M1UPl2u8tMZv2N_bID6x060Y/edit) helped seed the directory. Open Waters maintains this repo and welcomes corrections from receiver operators and providers.
+## Acquired or closed
+
+These networks were bought, merged into another service, or shut down. If you still feed one, check where your data goes now.
+
+${row(["Network", "Status", "Date", "Now part of", "What happened"])}
+${row(["---", "---", "---", "---", "---"])}
+${former.map((f) => row([
+  f.name,
+  f.status[0].toUpperCase() + f.status.slice(1),
+  f.date,
+  f.successor ?? "None",
+  link(f.detail, f.sourceUrl),
+])).join("\n")}
+
+The [community AIS aggregators spreadsheet](https://docs.google.com/spreadsheets/d/1W9uuuS2tGHcNENm7Ze3M1UPl2u8tMZv2N_bID6x060Y/edit) and the [OpenNauticalChart AIS aggregators list](https://wiki.opennauticalchart.org/index.php?title=AIS-Aggregators) helped seed the directory. Open Waters maintains this repo and welcomes corrections from receiver operators and providers.
 `;
 
 writeFileSync(new URL("../README.md", import.meta.url), readme);
