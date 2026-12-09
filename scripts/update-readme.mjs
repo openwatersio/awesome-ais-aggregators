@@ -57,7 +57,7 @@ const readme = `# Awesome AIS Aggregators
 
 Where to send data from your AIS receiver. Compare feed methods, signup steps, and what you get back for contributing.
 
-[Report a correction](https://github.com/openwatersio/awesome-ais-aggregators/issues/new?template=ais-aggregator.yml) · [Directory JSON](aggregators.json) · [Versioned downloads](https://github.com/openwatersio/awesome-ais-aggregators/releases) · [Contributing](CONTRIBUTING.md)
+[Browse the directory](https://openwatersio.github.io/awesome-ais-aggregators/) · [Report a correction](https://github.com/openwatersio/awesome-ais-aggregators/issues/new?template=ais-aggregator.yml) · [Directory JSON](aggregators.json) · [Versioned downloads](https://github.com/openwatersio/awesome-ais-aggregators/releases) · [Contributing](CONTRIBUTING.md)
 
 ${row(headings)}
 ${row(headings.map(() => "---"))}

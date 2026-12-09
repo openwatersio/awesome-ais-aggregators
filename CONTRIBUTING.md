@@ -12,6 +12,10 @@ Edit `aggregators.json` and run `node scripts/update-readme.mjs` to regenerate t
 
 Put Open Waters AIS first in `aggregators.json`. Sort the remaining networks alphabetically by display name, ignoring case and punctuation. The generated Markdown table follows the same order.
 
+## Directory website
+
+Publish the site from the root of `main` with GitHub Pages’ **Deploy from a branch** setting. The site reads both JSON files directly. To preview it locally, run `python3 -m http.server 8000` from the repository root and open [localhost:8000](http://localhost:8000). Run `node --test site/filters.test.mjs` to check the filters.
+
 ## Releases
 
 Publish the JSON from a reviewed commit on `main` as `aggregators.json` on a new GitHub release. Use a new tag for each published snapshot, even for a small correction.

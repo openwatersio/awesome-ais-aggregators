@@ -1,0 +1,192 @@
+import { feedMethods, matchesFilters } from "./filters.mjs";
+
+const unconfirmed = "Unconfirmed";
+const titleCase = (value) => value[0].toUpperCase() + value.slice(1);
+
+function element(tag, { text, className, ...attributes } = {}, ...children) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (className) node.className = className;
+  for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+  node.append(...children);
+  return node;
+}
+
+function noted(text, url) {
+  return url?.startsWith("https://") ? element("a", { text, href: url }) : text;
+}
+
+function badge(text, status = "") {
+  return element("span", { text, className: `badge ${status}` });
+}
+
+function sourceColumn(key, label, value) {
+  return {
+    key, label,
+    values: (entry) => [value(entry)?.detail ?? unconfirmed],
+    cell: (entry) => {
+      const source = value(entry);
+      return noted(source?.detail ?? unconfirmed, source?.sourceUrl);
+    },
+  };
+}
+
+function statusColumn(key, label, value = (entry) => entry.access[key]) {
+  return {
+    key, label, filter: "select",
+    values: (entry) => [titleCase(value(entry).status)],
+    cell: (entry) => {
+      const { status, detail, sourceUrl } = value(entry);
+      const label = titleCase(status);
+      const marker = badge(label, status);
+      return element("div", { className: "stack" },
+        sourceUrl?.startsWith("https://") ? element("a", { href: sourceUrl }, marker) : marker,
+        ...(detail ? [element("span", { className: "detail", text: detail })] : []),
+      );
+    },
+  };
+}
+
+const network = {
+  key: "name", label: "Network",
+  values: (entry) => [entry.name],
+  cell: (entry) => entry.name,
+};
+
+const feed = {
+  key: "feed", label: "Feed method", filter: "chips",
+  values: (entry) => feedMethods(entry.protocols).map(({ value }) => value),
+  cell: (entry) => element("div", { className: "stack" },
+    element("div", { className: "chips" }, ...feedMethods(entry.protocols).map(({ label }) => badge(label))),
+    element("span", { text: entry.signup, className: "detail" }),
+    noted("Setup ↗", entry.setupUrl),
+  ),
+};
+
+const activeColumns = [
+  network,
+  feed,
+  statusColumn("free", "Free access"),
+  statusColumn("contributors", "Contributor API or feed"),
+  statusColumn("research", "Research access"),
+  statusColumn("rawNmea", "Raw NMEA stream", (entry) => entry.rawNmea),
+  sourceColumn("trackHistory", "Track history", (entry) => entry.trackHistory),
+  statusColumn("commercial", "Commercial use"),
+  statusColumn("shareElsewhere", "Share your feed elsewhere"),
+  sourceColumn("receptionLicense", "Reception license", (entry) => entry.receptionLicense),
+  statusColumn("redistribute", "Redistribute network data"),
+  sourceColumn("ownership", "Ownership", (entry) => entry.ownership),
+  sourceColumn("benefit", "Other benefits", (entry) => ({ detail: entry.benefit, sourceUrl: entry.benefitSourceUrl })),
+];
+
+const formerColumns = [
+  network,
+  { key: "status", label: "Status", filter: "select", values: (entry) => [titleCase(entry.status)],
+    cell: (entry) => badge(titleCase(entry.status)) },
+  { key: "date", label: "Date", values: (entry) => [entry.date], cell: (entry) => entry.date },
+  { key: "successor", label: "Now part of", values: (entry) => [entry.successor ?? "None"],
+    cell: (entry) => entry.successor ?? "None" },
+  sourceColumn("detail", "What happened", (entry) => entry),
+];
+
+function choices(entries, column) {
+  return [...new Set(entries.flatMap(column.values))].sort((a, b) => a.localeCompare(b));
+}
+
+function comparison(container, entries, columns, title, notes) {
+  const filters = {};
+  const count = element("p", { className: "result-count", role: "status" });
+  const reset = element("button", { type: "button", text: "Clear filters", className: "button" });
+  const form = element("form", { className: "filters", role: "search", "aria-label": `Filter ${title.toLowerCase()}` });
+  form.addEventListener("submit", (event) => event.preventDefault());
+
+  const summary = element("summary", { text: "Filter by column" });
+  const grid = element("div", { className: "filter-grid" });
+  const columnFilters = element("details", {}, summary, grid);
+  const controls = [];
+
+  for (const column of columns) {
+    const { key, label, filter } = column;
+    if (filter === "chips") {
+      const options = choices(entries, column);
+      const preferred = ["UDP", "MQTT", "HTTP"];
+      const methods = [...preferred.filter((method) => options.includes(method)), ...options.filter((method) => !preferred.includes(method))];
+      const group = element("fieldset", {}, element("legend", { text: label }));
+      const chips = element("div", { className: "chips" });
+      for (const method of methods) {
+        const control = element("input", { type: "checkbox", name: key, value: method });
+        chips.append(element("label", { className: "chip" }, control, element("span", { text: method })));
+        controls.push(control);
+      }
+      group.append(chips);
+      form.append(group);
+      continue;
+    }
+
+    const control = filter === "select"
+      ? element("select", { name: key }, element("option", { value: "", text: "Any status" }),
+        ...choices(entries, column).map((value) => element("option", { value, text: value })))
+      : element("input", { type: "search", name: key, placeholder: `Search ${label.toLowerCase()}` });
+    grid.append(element("label", {}, element("span", { text: label }), control));
+    controls.push(control);
+  }
+
+  form.append(element("div", { className: "filter-tools" }, columnFilters, reset));
+  const rows = entries.map((entry) => element("tr", {}, ...columns.map((column, index) =>
+    element(index === 0 ? "th" : "td", index === 0 ? { scope: "row" } : {}, column.cell(entry)))));
+  const empty = element("tr", {}, element("td", { colspan: columns.length, className: "empty", text: "No networks match your filters." }));
+  const table = element("table", { "aria-label": title },
+    element("thead", {}, element("tr", {}, ...columns.map(({ label }) => element("th", { scope: "col", text: label })))),
+    element("tbody", {}, ...rows, empty),
+  );
+  const scroll = element("div", { className: "table-scroll", tabindex: "0", role: "region", "aria-label": `${title} comparison table` }, table);
+  const bar = element("div", { className: "result-bar" }, count);
+  if (notes) bar.append(element("span", { className: "scroll-hint", text: "Scroll to compare more columns →" }));
+  container.append(form, bar, scroll);
+  if (notes) container.append(element("p", { className: "notes", text: notes }));
+
+  function update() {
+    for (const control of controls) {
+      const { name, type, value } = control;
+      if (type === "checkbox") filters[name] = [];
+      else if (type === "select-one") filters[name] = value ? [value] : [];
+      else filters[name] = value;
+    }
+    for (const control of controls) {
+      if (control.type === "checkbox" && control.checked) filters[control.name].push(control.value);
+    }
+    let visible = 0;
+    rows.forEach((row, index) => {
+      row.hidden = !matchesFilters(entries[index], columns, filters);
+      visible += Number(!row.hidden);
+    });
+    empty.hidden = visible > 0;
+    count.textContent = `${visible} of ${entries.length} networks`;
+    reset.disabled = !Object.values(filters).some((value) => value.length);
+  }
+
+  form.addEventListener("input", update);
+  reset.addEventListener("click", () => {
+    form.reset();
+    update();
+    summary.focus();
+  });
+  update();
+}
+
+async function load(path) {
+  const response = await fetch(new URL(path, import.meta.url));
+  if (!response.ok) throw new Error(`Could not load ${path}: ${response.status}`);
+  return response.json();
+}
+
+Promise.all([load("../aggregators.json"), load("../former-aggregators.json")])
+  .then(([active, former]) => {
+    comparison(document.querySelector("#active"), active, activeColumns, "Active networks",
+      "Free access covers use without feeding or paying. Raw NMEA is network data sent back to contributors. Unconfirmed means the answer could not be verified in public documentation.");
+    comparison(document.querySelector("#former-table"), former, formerColumns, "Acquired or closed networks");
+  })
+  .catch((error) => {
+    console.error(error);
+    document.querySelector("#load-error").hidden = false;
+  });
