@@ -12,7 +12,7 @@ const headings = [
   "Network",
   "Ownership",
   "Feed method & signup",
-  "Free access",
+  "Free Access",
   "Research access",
   "Contributor API or feed",
   "Raw NMEA stream",
@@ -63,7 +63,7 @@ ${row(headings)}
 ${row(headings.map(() => "---"))}
 ${rows.join("\n")}
 
-Free access describes what you can use without feeding or paying. Raw NMEA stream means network data sent back to contributors, not your own feed forwarded. Track history is how far back you can see a vessel's past positions. Unconfirmed means we could not verify the answer in public documentation. Verification dates are in the JSON.
+Free Access describes what you can use without feeding or paying. A Yes rating also requires Raw NMEA access that is at least conditional. Raw NMEA stream means network data sent back to contributors, not your own feed forwarded. Track history is how far back you can see a vessel's past positions. Unconfirmed means we could not verify the answer in public documentation. Verification dates are in the JSON.
 
 ## Acquired or closed
 

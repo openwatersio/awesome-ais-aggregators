@@ -24,3 +24,10 @@ assert.ok(results({ feed: ["HTTP", "HTTPS"] }).some((entry) => entry.id === "sdr
 assert.deepEqual(results({ feed: ["UDP"], name: "  OPEN waters ", research: ["yes"] }).map((entry) => entry.id), ["open-waters-ais"]);
 assert.equal(results({ feed: ["MQTT"], research: ["unconfirmed"] }).length, 0);
 assert.equal(results({ feed: [], name: " " }).length, entries.length);
+
+for (const entry of entries.filter(({ access }) => access.free.status === "yes")) {
+  assert.ok(
+    ["yes", "conditional"].includes(entry.rawNmea.status),
+    `${entry.name} needs at least conditional raw NMEA access for a Yes rating in Free Access`,
+  );
+}

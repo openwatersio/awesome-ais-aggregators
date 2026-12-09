@@ -66,7 +66,7 @@ const feed = {
 const activeColumns = [
   network,
   feed,
-  statusColumn("free", "Free access"),
+  { ...statusColumn("free", "Free Access"), quick: true },
   statusColumn("contributors", "Contributor API or feed"),
   statusColumn("research", "Research access"),
   statusColumn("rawNmea", "Raw NMEA stream", (entry) => entry.rawNmea),
@@ -100,6 +100,7 @@ function comparison(container, entries, columns, title, notes) {
   const form = element("form", { className: "filters", role: "search", "aria-label": `Filter ${title.toLowerCase()}` });
   form.addEventListener("submit", (event) => event.preventDefault());
 
+  const quickFilters = element("div", { className: "quick-filters" });
   const summary = element("summary", { text: "Filter by column" });
   const grid = element("div", { className: "filter-grid" });
   const columnFilters = element("details", {}, summary, grid);
@@ -119,7 +120,7 @@ function comparison(container, entries, columns, title, notes) {
         controls.push(control);
       }
       group.append(chips);
-      form.append(group);
+      quickFilters.append(group);
       continue;
     }
 
@@ -127,10 +128,12 @@ function comparison(container, entries, columns, title, notes) {
       ? element("select", { name: key }, element("option", { value: "", text: "Any status" }),
         ...choices(entries, column).map((value) => element("option", { value, text: value })))
       : element("input", { type: "search", name: key, placeholder: `Search ${label.toLowerCase()}` });
-    grid.append(element("label", {}, element("span", { text: label }), control));
+    const field = element("label", { className: "filter-field" }, element("span", { text: label }), control);
+    (column.quick ? quickFilters : grid).append(field);
     controls.push(control);
   }
 
+  if (quickFilters.childElementCount) form.append(quickFilters);
   form.append(element("div", { className: "filter-tools" }, columnFilters, reset));
   const rows = entries.map((entry) => element("tr", {}, ...columns.map((column, index) =>
     element(index === 0 ? "th" : "td", index === 0 ? { scope: "row" } : {}, column.cell(entry)))));
@@ -183,7 +186,7 @@ async function load(path) {
 Promise.all([load("../aggregators.json"), load("../former-aggregators.json")])
   .then(([active, former]) => {
     comparison(document.querySelector("#active"), active, activeColumns, "Active networks",
-      "Free access covers use without feeding or paying. Raw NMEA is network data sent back to contributors. Unconfirmed means the answer could not be verified in public documentation.");
+      "Free Access describes what’s available without feeding or paying. A Yes rating also requires Raw NMEA access that is at least conditional. Unconfirmed means the answer could not be verified in public documentation.");
     comparison(document.querySelector("#former-table"), former, formerColumns, "Acquired or closed networks");
   })
   .catch((error) => {
