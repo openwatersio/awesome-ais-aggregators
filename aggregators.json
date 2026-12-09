@@ -5,7 +5,7 @@
     "protocols": "UDP, MQTT, HTTP, WebSocket",
     "signup": "Send UDP without an account. Use a token for MQTT, HTTP, or WebSocket.",
     "benefit": "Named station credit and per-message source and station identifiers.",
-    "checkedOn": "2026-12-07",
+    "checkedOn": "2026-12-09",
     "setupUrl": "https://openwaters.io/ais/contribute/",
     "access": {
       "free": {
@@ -43,7 +43,20 @@
       "detail": "CC0 public-domain dedication for individual receptions.",
       "sourceUrl": "https://github.com/openwatersio/aiscast/blob/main/docs/contributor-agreement.md"
     },
-    "benefitSourceUrl": "https://openwaters.io/api/ais/"
+    "benefitSourceUrl": "https://openwaters.io/api/ais/",
+    "rawNmea": {
+      "status": "conditional",
+      "detail": "Deduplicated network NMEA with TAG blocks over WebSocket for qualifying contributors.",
+      "sourceUrl": "https://openwaters.io/api/ais/"
+    },
+    "trackHistory": {
+      "detail": "Up to 366 days per request on every tier.",
+      "sourceUrl": "https://openwaters.io/api/ais/"
+    },
+    "ownership": {
+      "detail": "Open Waters. Independent.",
+      "sourceUrl": "https://openwaters.io/ais/"
+    }
   },
   {
     "id": "airframes",
@@ -89,7 +102,12 @@
       "detail": "Worldwide, royalty-free, perpetual grant for use and licensing.",
       "sourceUrl": "https://app.airframes.io/terms/coverage"
     },
-    "benefitSourceUrl": "https://docs.airframes.io/docs/feeding/your-station/"
+    "benefitSourceUrl": "https://docs.airframes.io/docs/feeding/your-station/",
+    "rawNmea": {
+      "status": "unconfirmed"
+    },
+    "trackHistory": null,
+    "ownership": null
   },
   {
     "id": "ais-catcher",
@@ -97,7 +115,7 @@
     "protocols": "Built-in sharing or UDP",
     "signup": "Share radio reception anonymously in AIS-catcher. Register for named sharing or a UDP port.",
     "benefit": "Named station page and coverage statistics.",
-    "checkedOn": "2026-12-07",
+    "checkedOn": "2026-12-09",
     "setupUrl": "https://www.aiscatcher.org/about",
     "access": {
       "free": {
@@ -126,7 +144,15 @@
       }
     },
     "receptionLicense": null,
-    "benefitSourceUrl": "https://www.aiscatcher.org/guides/community"
+    "benefitSourceUrl": "https://www.aiscatcher.org/guides/community",
+    "rawNmea": {
+      "status": "unconfirmed"
+    },
+    "trackHistory": null,
+    "ownership": {
+      "detail": "Hobby project by the AIS-catcher developer.",
+      "sourceUrl": "https://github.com/jvde-github/ais-catcher"
+    }
   },
   {
     "id": "ais-friends",
@@ -163,7 +189,12 @@
       }
     },
     "receptionLicense": null,
-    "benefitSourceUrl": "https://www.aisfriends.com/terms-of-use"
+    "benefitSourceUrl": "https://www.aisfriends.com/terms-of-use",
+    "rawNmea": {
+      "status": "unconfirmed"
+    },
+    "trackHistory": null,
+    "ownership": null
   },
   {
     "id": "aishub",
@@ -171,7 +202,7 @@
     "protocols": "UDP",
     "signup": "Apply with an operational receiver. AISHub sends the connection details.",
     "benefit": "Station statistics and access to the member map.",
-    "checkedOn": "2026-12-07",
+    "checkedOn": "2026-12-09",
     "setupUrl": "https://www.aishub.net/join-us",
     "access": {
       "free": {
@@ -209,7 +240,20 @@
       "detail": "Nonexclusive grant. The provider can continue using previously contributed data.",
       "sourceUrl": "https://www.aishub.net/terms"
     },
-    "benefitSourceUrl": "https://www.aishub.net/join-us"
+    "benefitSourceUrl": "https://www.aishub.net/join-us",
+    "rawNmea": {
+      "status": "no",
+      "detail": "The contributor API returns latest positions. Terms prohibit passing on raw data.",
+      "sourceUrl": "https://www.aishub.net/join-us"
+    },
+    "trackHistory": {
+      "detail": "Latest positions only. No track history in the contributor API.",
+      "sourceUrl": "https://www.aishub.net/join-us"
+    },
+    "ownership": {
+      "detail": "Astra Paging Ltd, Bulgaria, lists AISHub among its projects. Astra Paging also launched VesselFinder. AISHub does not name its operator.",
+      "sourceUrl": "https://www.astrapaging.com/about"
+    }
   },
   {
     "id": "aprs-fi",
@@ -217,7 +261,7 @@
     "protocols": "HTTP",
     "signup": "Create an account and get your AIS password.",
     "benefit": "Public station listing and receiver statistics if you add a station location.",
-    "checkedOn": "2026-12-07",
+    "checkedOn": "2026-12-09",
     "setupUrl": "https://en.aprs.fi/page/ais_feeding",
     "access": {
       "free": {
@@ -251,7 +295,15 @@
       "detail": "ShipPlotter’s lowercase share ID permits web redistribution. Broader terms are unconfirmed.",
       "sourceUrl": "https://en.aprs.fi/page/ais_feeding"
     },
-    "benefitSourceUrl": "https://en.aprs.fi/page/ais_feeding"
+    "benefitSourceUrl": "https://en.aprs.fi/page/ais_feeding",
+    "rawNmea": {
+      "status": "unconfirmed"
+    },
+    "trackHistory": {
+      "detail": "About two years. Older data is deleted.",
+      "sourceUrl": "https://aprs.fi/page/faq"
+    },
+    "ownership": null
   },
   {
     "id": "boat-beacon",
@@ -259,7 +311,7 @@
     "protocols": "UDP",
     "signup": "Use the shared port or ask Pocket Mariner for a dedicated port.",
     "benefit": "Dedicated port and live station page on request. Approved hosts may receive equipment and apps.",
-    "checkedOn": "2026-12-07",
+    "checkedOn": "2026-12-09",
     "setupUrl": "https://pocketmariner.com/ais-ship-tracking/cover-your-area/set-up-and-ais-shore-station/",
     "access": {
       "free": {
@@ -290,7 +342,15 @@
       }
     },
     "receptionLicense": null,
-    "benefitSourceUrl": "https://pocketmariner.com/ais-ship-tracking/cover-your-area/set-up-and-ais-shore-station/how-to-setup-a-pocket-mariner-ais-station/"
+    "benefitSourceUrl": "https://pocketmariner.com/ais-ship-tracking/cover-your-area/set-up-and-ais-shore-station/how-to-setup-a-pocket-mariner-ais-station/",
+    "rawNmea": {
+      "status": "unconfirmed"
+    },
+    "trackHistory": null,
+    "ownership": {
+      "detail": "Pocket Mariner Ltd, Wales, UK.",
+      "sourceUrl": "https://apps.apple.com/app/id494877039"
+    }
   },
   {
     "id": "marinetraffic",
@@ -298,7 +358,7 @@
     "protocols": "UDP or TCP",
     "signup": "Create an account and add a receiving station for a unique port.",
     "benefit": "Public station statistics and plan upgrades based on station availability.",
-    "checkedOn": "2026-12-07",
+    "checkedOn": "2026-12-09",
     "setupUrl": "https://support.marinetraffic.com/en/articles/9552981-how-to-add-your-ais-station-and-share-data",
     "access": {
       "free": {
@@ -333,7 +393,20 @@
       }
     },
     "receptionLicense": null,
-    "benefitSourceUrl": "https://support.marinetraffic.com/en/articles/9552976-what-benefits-do-i-get-as-an-ais-partner"
+    "benefitSourceUrl": "https://support.marinetraffic.com/en/articles/9552976-what-benefits-do-i-get-as-an-ais-partner",
+    "rawNmea": {
+      "status": "conditional",
+      "detail": "NMEA for selected areas or vessels, for personal use, roughly matching what you send.",
+      "sourceUrl": "https://support.marinetraffic.com/en/articles/9552990-as-an-active-ais-partner-can-i-get-ais-data"
+    },
+    "trackHistory": {
+      "detail": "Five years for station owners on the free Professional plans. Free-user history is unconfirmed.",
+      "sourceUrl": "https://support.marinetraffic.com/en/articles/9553011-the-new-station-owners-free-subscription-plans-is-here"
+    },
+    "ownership": {
+      "detail": "Kpler acquired MarineTraffic in March 2023, along with FleetMon.",
+      "sourceUrl": "https://www.kpler.com/blog/kpler-acquires-marinetraffic-and-fleetmon-for-maritime-sector-expansion"
+    }
   },
   {
     "id": "myshiptracking",
@@ -372,7 +445,57 @@
       }
     },
     "receptionLicense": null,
-    "benefitSourceUrl": "https://www.myshiptracking.com/help-center/contributors/add-your-station"
+    "benefitSourceUrl": "https://www.myshiptracking.com/help-center/contributors/add-your-station",
+    "rawNmea": {
+      "status": "unconfirmed"
+    },
+    "trackHistory": null,
+    "ownership": null
+  },
+  {
+    "id": "pelyr",
+    "name": "Pelyr",
+    "protocols": "HTTP or UDP",
+    "signup": "Register a station for an HTTP token or an assigned UDP port.",
+    "benefit": "Station dashboard with reception insights. Contributors can apply for a Community plan.",
+    "checkedOn": "2026-12-09",
+    "setupUrl": "https://www.pelyr.com/network/",
+    "access": {
+      "free": {
+        "status": "unconfirmed"
+      },
+      "research": {
+        "status": "unconfirmed"
+      },
+      "contributors": {
+        "status": "conditional",
+        "detail": "Apply for a Community plan. Applications are reviewed individually.",
+        "sourceUrl": "https://www.pelyr.com/network/"
+      },
+      "commercial": {
+        "status": "unconfirmed"
+      },
+      "shareElsewhere": {
+        "status": "yes",
+        "detail": "Pelyr says receiver operators can feed other networks at the same time.",
+        "sourceUrl": "https://github.com/aisstream/issues/issues/384"
+      },
+      "redistribute": {
+        "status": "unconfirmed"
+      }
+    },
+    "receptionLicense": null,
+    "benefitSourceUrl": "https://www.pelyr.com/network/",
+    "rawNmea": {
+      "status": "conditional",
+      "detail": "TCP NMEA stream with Community or Enterprise access. Community access is reviewed individually.",
+      "sourceUrl": "https://www.pelyr.com/network/"
+    },
+    "trackHistory": null,
+    "ownership": {
+      "detail": "Pelyr. Country unconfirmed.",
+      "sourceUrl": "https://www.pelyr.com/"
+    }
   },
   {
     "id": "radarvirtuel",
@@ -407,7 +530,12 @@
       }
     },
     "receptionLicense": null,
-    "benefitSourceUrl": "https://radarvirtuel.com/contribute"
+    "benefitSourceUrl": "https://radarvirtuel.com/contribute",
+    "rawNmea": {
+      "status": "unconfirmed"
+    },
+    "trackHistory": null,
+    "ownership": null
   },
   {
     "id": "sdrmap",
@@ -415,7 +543,7 @@
     "protocols": "HTTPS via AIS-catcher",
     "signup": "Request a station name and credentials by email.",
     "benefit": "Public station status and reception graphs.",
-    "checkedOn": "2026-12-07",
+    "checkedOn": "2026-12-09",
     "setupUrl": "https://github.com/sdrmap/docs/wiki/2.1-Feeding",
     "access": {
       "free": {
@@ -440,7 +568,18 @@
       }
     },
     "receptionLicense": null,
-    "benefitSourceUrl": "https://sdrmap.org/"
+    "benefitSourceUrl": "https://sdrmap.org/",
+    "rawNmea": {
+      "status": "unconfirmed"
+    },
+    "trackHistory": {
+      "detail": "Three to five days. The map offers 4-hour to 5-day ranges.",
+      "sourceUrl": "https://sdrmap.org/"
+    },
+    "ownership": {
+      "detail": "Individual operator in Greven, Germany. Noncommercial.",
+      "sourceUrl": "https://sdrmap.org/impressum.php"
+    }
   },
   {
     "id": "shipfinder",
@@ -448,7 +587,7 @@
     "protocols": "UDP or TCP",
     "signup": "Use the shared port. Contacting ShipFinder is optional.",
     "benefit": "Contributors can ask for free apps.",
-    "checkedOn": "2026-12-07",
+    "checkedOn": "2026-12-09",
     "setupUrl": "https://shipfinder.co/about/coverage/",
     "access": {
       "free": {
@@ -475,7 +614,15 @@
       }
     },
     "receptionLicense": null,
-    "benefitSourceUrl": "https://shipfinder.co/about/coverage/"
+    "benefitSourceUrl": "https://shipfinder.co/about/coverage/",
+    "rawNmea": {
+      "status": "unconfirmed"
+    },
+    "trackHistory": null,
+    "ownership": {
+      "detail": "Pinkfroot Ltd, UK, which also runs Plane Finder.",
+      "sourceUrl": "https://apps.apple.com/gb/app/ship-finder/id363360636"
+    }
   },
   {
     "id": "shippingexplorer",
@@ -483,7 +630,7 @@
     "protocols": "Unconfirmed",
     "signup": "Contact ShippingExplorer for settings. The provider lists Ship Plotter and AISMon.",
     "benefit": "Personal full-access license for contributors. Equipment is available in selected coverage gaps.",
-    "checkedOn": "2026-12-07",
+    "checkedOn": "2026-12-09",
     "setupUrl": "https://www.shippingexplorer.net/en/freeaccess",
     "access": {
       "free": {
@@ -512,7 +659,15 @@
       }
     },
     "receptionLicense": null,
-    "benefitSourceUrl": "https://www.shippingexplorer.net/en/freeaccess"
+    "benefitSourceUrl": "https://www.shippingexplorer.net/en/freeaccess",
+    "rawNmea": {
+      "status": "unconfirmed"
+    },
+    "trackHistory": null,
+    "ownership": {
+      "detail": "ShippingExplorer S.L., Tenerife, Spain.",
+      "sourceUrl": "https://www.shippingexplorer.net/"
+    }
   },
   {
     "id": "shipxplorer",
@@ -520,7 +675,7 @@
     "protocols": "UDP or SXFeeder",
     "signup": "Request a UDP port or claim a linked receiver with a sharing key.",
     "benefit": "Business subscription for contributors, including manual vessel track exports and station stats.",
-    "checkedOn": "2026-12-07",
+    "checkedOn": "2026-12-09",
     "setupUrl": "https://www.shipxplorer.com/addcoverage",
     "access": {
       "free": {
@@ -549,7 +704,15 @@
       }
     },
     "receptionLicense": null,
-    "benefitSourceUrl": "https://www.shipxplorer.com/subscribe"
+    "benefitSourceUrl": "https://www.shipxplorer.com/subscribe",
+    "rawNmea": {
+      "status": "unconfirmed"
+    },
+    "trackHistory": null,
+    "ownership": {
+      "detail": "AirNav Systems, which also runs AirNav Radar.",
+      "sourceUrl": "https://www.shipxplorer.com/about"
+    }
   },
   {
     "id": "vesselfinder",
@@ -557,7 +720,7 @@
     "protocols": "Unconfirmed",
     "signup": "Apply with equipment and location. VesselFinder sends the host, port, and forwarding settings.",
     "benefit": "Premium account, public station page, outage alerts, and an embeddable map.",
-    "checkedOn": "2026-12-07",
+    "checkedOn": "2026-12-09",
     "setupUrl": "https://stations.vesselfinder.com/become-partner",
     "access": {
       "free": {
@@ -593,7 +756,20 @@
       "detail": "Worldwide, royalty-free, transferable and sublicensable grant, including commercial use.",
       "sourceUrl": "https://www.vesselfinder.com/terms"
     },
-    "benefitSourceUrl": "https://stations.vesselfinder.com/become-partner"
+    "benefitSourceUrl": "https://stations.vesselfinder.com/become-partner",
+    "rawNmea": {
+      "status": "no",
+      "detail": "Contributors get web Premium. Real-time AIS data is sold separately.",
+      "sourceUrl": "https://www.vesselfinder.com/realtime-ais-data"
+    },
+    "trackHistory": {
+      "detail": "Seven days with Premium, which contributors receive.",
+      "sourceUrl": "https://apps.apple.com/us/app/vesselfinder/id918080862"
+    },
+    "ownership": {
+      "detail": "VesselFinder Ltd, Sliven, Bulgaria. Astra Paging Ltd sells the apps and also lists AISHub.",
+      "sourceUrl": "https://www.vesselfinder.com/terms"
+    }
   },
   {
     "id": "vesseltracker",
@@ -601,7 +777,7 @@
     "protocols": "Unconfirmed",
     "signup": "Contact the antenna team with your equipment, or apply to host a receiver.",
     "benefit": "Approved hosts get a Coastal account, local browser view, kit, and technical support.",
-    "checkedOn": "2026-12-07",
+    "checkedOn": "2026-12-09",
     "setupUrl": "https://vtweb.vtprod.vesseltracker.com/en/static/antenna-partner.html",
     "access": {
       "free": {
@@ -632,6 +808,14 @@
       }
     },
     "receptionLicense": null,
-    "benefitSourceUrl": "https://vtweb.vtprod.vesseltracker.com/en/static/antenna-partner.html"
+    "benefitSourceUrl": "https://vtweb.vtprod.vesseltracker.com/en/static/antenna-partner.html",
+    "rawNmea": {
+      "status": "unconfirmed"
+    },
+    "trackHistory": null,
+    "ownership": {
+      "detail": "Part of Wood Mackenzie. Genscape acquired it in 2013.",
+      "sourceUrl": "https://www.vesseltracker.com/en/static/about_vesseltracker.html"
+    }
   }
 ]
