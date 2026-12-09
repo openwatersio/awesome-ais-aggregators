@@ -64,7 +64,7 @@
     "protocols": "HTTP, UDP, QUIC",
     "signup": "HTTP uses a station ID. Claim UDP feeds by IP or use xng for QUIC.",
     "benefit": "Station statistics, feeder analytics, and outage alerts.",
-    "checkedOn": "2026-12-07",
+    "checkedOn": "2026-12-09",
     "setupUrl": "https://docs.airframes.io/docs/feeding/ais/",
     "access": {
       "free": {
@@ -107,7 +107,10 @@
       "status": "unconfirmed"
     },
     "trackHistory": null,
-    "ownership": null
+    "ownership": {
+      "detail": "Founded by Kevin Elliott, Palo Alto, California.",
+      "sourceUrl": "https://github.com/kevinelliott"
+    }
   },
   {
     "id": "ais-catcher",
