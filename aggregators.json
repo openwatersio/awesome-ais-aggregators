@@ -461,7 +461,7 @@
     "protocols": "HTTP or UDP",
     "signup": "Register a station for an HTTP token or an assigned UDP port.",
     "benefit": "Station dashboard with reception insights. Contributors can apply for a Community plan.",
-    "checkedOn": "2026-12-09",
+    "checkedOn": "2026-12-10",
     "setupUrl": "https://www.pelyr.com/network/",
     "access": {
       "free": {
@@ -496,8 +496,8 @@
     },
     "trackHistory": null,
     "ownership": {
-      "detail": "Pelyr. Country unconfirmed.",
-      "sourceUrl": "https://www.pelyr.com/"
+      "detail": "Operated by Dr. Zürner GmbH, St. Veit an der Glan, Austria.",
+      "sourceUrl": "https://dashboard.pelyr.com/legal/legal-notice/"
     }
   },
   {
