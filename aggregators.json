@@ -417,7 +417,7 @@
     "protocols": "UDP or TCP",
     "signup": "Create a free account and add a station to receive a dedicated port.",
     "benefit": "Chief Officer account, station monitoring, and forwarding of your own feed.",
-    "checkedOn": "2026-12-07",
+    "checkedOn": "2026-12-10",
     "setupUrl": "https://www.myshiptracking.com/help-center/contributors/add-your-station",
     "access": {
       "free": {
@@ -452,7 +452,10 @@
     "rawNmea": {
       "status": "unconfirmed"
     },
-    "trackHistory": null,
+    "trackHistory": {
+      "detail": "A contributor's live Chief Officer account shows 100 days of vessel tracks and 50 days of vessel history and port activity. This differs from the public contributor page, which lists 60 days of historical tracks and playback and 100 days of port calls.",
+      "sourceUrl": "https://github.com/openwatersio/awesome-ais-aggregators/issues/5#issuecomment-7587883737"
+    },
     "ownership": null
   },
   {
