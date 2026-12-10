@@ -27,7 +27,7 @@ jobs:
           mkdir -p _site/site
           cp index.html aggregators.json former-aggregators.json _site/
           cp site/directory.css site/directory.mjs site/filters.mjs _site/site/
-      - uses: actions/upload-pages-artifact@v4.0.0
+      - uses: actions/upload-pages-artifact@v5.0.0
         with:
           path: _site
 
