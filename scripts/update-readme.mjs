@@ -1,5 +1,5 @@
 import { readFileSync, writeFileSync } from "node:fs";
-import { stationBenefitTypes, statusLabels } from "../site/filters.mjs";
+import { feedWithoutAccount, stationBenefitTypes, statusLabels } from "../site/filters.mjs";
 
 const entries = JSON.parse(
   readFileSync(new URL("../aggregators.json", import.meta.url), "utf8"),
@@ -13,7 +13,7 @@ const headings = [
   "Network",
   "Ownership",
   "Feed method",
-  "Account required",
+  "Feed without an account",
   "Free Access",
   "Research access",
   "Contributor API or feed",
@@ -39,7 +39,7 @@ const rows = entries.map((entry) => {
     entry.name,
     noted(entry.ownership),
     [entry.protocols, entry.signup, link("Setup", entry.setupUrl)].join("<br>"),
-    status(entry.accountRequired),
+    status(feedWithoutAccount(entry.accountRequired)),
     status(free),
     status(research),
     status(contributors),
@@ -62,7 +62,7 @@ ${row(headings)}
 ${row(headings.map(() => "---"))}
 ${rows.join("\n")}
 
-Account required refers to a login needed to start feeding AIS. Free Access describes what you can use without feeding or paying. A Yes rating also requires Raw NMEA access that is at least conditional. Raw NMEA stream means network data sent back to contributors, not your own feed forwarded. Track history shows whether past vessel positions are available. See the detail for any access conditions or limits. Unconfirmed means we could not verify the answer in public documentation. Verification dates are in the JSON.
+Feed without an account means you can start sending AIS data without a login. Free Access describes what you can use without feeding or paying. A Yes rating also requires Raw NMEA access that is at least conditional. Raw NMEA stream means network data sent back to contributors, not your own feed forwarded. Track history shows whether past vessel positions are available. See the detail for any access conditions or limits. Unconfirmed means we could not verify the answer in public documentation. Verification dates are in the JSON.
 
 ## Station operator benefits
 

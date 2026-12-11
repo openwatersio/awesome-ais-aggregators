@@ -1,4 +1,4 @@
-import { feedMethods, matchesFilters, statusLabels, stationBenefitTypes, stationBenefitValues } from "./filters.mjs";
+import { feedMethods, feedWithoutAccount, matchesFilters, statusLabels, stationBenefitTypes, stationBenefitValues } from "./filters.mjs";
 
 const { unconfirmed } = statusLabels;
 const titleCase = (value) => value[0].toUpperCase() + value.slice(1);
@@ -99,7 +99,7 @@ const receptionLicense = {
 const activeColumns = [
   network,
   feed,
-  statusColumn("accountRequired", "Account required", (entry) => entry.accountRequired),
+  statusColumn("feedWithoutAccount", "Feed without an account", (entry) => feedWithoutAccount(entry.accountRequired)),
   { ...statusColumn("free", "Free Access"), quick: true },
   stationBenefits,
   statusColumn("contributors", "Contributor API or feed"),
@@ -223,7 +223,7 @@ async function load(path) {
 Promise.all([load("../aggregators.json"), load("../former-aggregators.json")])
   .then(([active, former]) => {
     comparison(document.querySelector("#active"), active, activeColumns, "Active networks",
-      "Account required refers to a login needed to start feeding AIS. Free Access describes what’s available without feeding or paying. A Yes rating also requires Raw NMEA access that is at least conditional. Unconfirmed means the answer could not be verified in public documentation.");
+      "Feed without an account means you can start sending AIS data without a login. Free Access describes what’s available without feeding or paying. A Yes rating also requires Raw NMEA access that is at least conditional. Unconfirmed means the answer could not be verified in public documentation.");
     comparison(document.querySelector("#former-table"), former, formerColumns, "Acquired or closed networks");
   })
   .catch((error) => {
