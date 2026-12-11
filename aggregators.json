@@ -56,7 +56,14 @@
     "ownership": {
       "detail": "Open Waters. Independent.",
       "sourceUrl": "https://openwaters.io/ais/"
-    }
+    },
+    "stationBenefits": [
+      {
+        "type": "stationStats",
+        "detail": "Named station page with last heard, vessel counts, and coverage. Network messages identify their source and station.",
+        "sourceUrl": "https://openwaters.io/api/ais/#stations"
+      }
+    ]
   },
   {
     "id": "airframes",
@@ -110,7 +117,19 @@
     "ownership": {
       "detail": "Founded by Kevin Elliott, Palo Alto, California.",
       "sourceUrl": "https://github.com/kevinelliott"
-    }
+    },
+    "stationBenefits": [
+      {
+        "type": "stationStats",
+        "detail": "Station page with reception and feed statistics.",
+        "sourceUrl": "https://docs.airframes.io/docs/feeding/your-station/"
+      },
+      {
+        "type": "feedAlerts",
+        "detail": "Opt-in email, browser, or webhook alerts for claimed stations.",
+        "sourceUrl": "https://docs.airframes.io/docs/feeding/your-station/"
+      }
+    ]
   },
   {
     "id": "ais-catcher",
@@ -155,7 +174,14 @@
     "ownership": {
       "detail": "Hobby project by the AIS-catcher developer.",
       "sourceUrl": "https://github.com/jvde-github/ais-catcher"
-    }
+    },
+    "stationBenefits": [
+      {
+        "type": "stationStats",
+        "detail": "A sharing key gives the station a named page with coverage statistics.",
+        "sourceUrl": "https://www.aiscatcher.org/guides/community"
+      }
+    ]
   },
   {
     "id": "ais-friends",
@@ -197,7 +223,19 @@
       "status": "unconfirmed"
     },
     "trackHistory": null,
-    "ownership": null
+    "ownership": null,
+    "stationBenefits": [
+      {
+        "type": "stationStats",
+        "detail": "Real-time feed monitoring. Vessel particulars unlock at a separate quality threshold.",
+        "sourceUrl": "https://www.aisfriends.com/terms-of-use"
+      },
+      {
+        "type": "feedAlerts",
+        "detail": "Email after more than six hours offline.",
+        "sourceUrl": "https://www.aisfriends.com/terms-of-use"
+      }
+    ]
   },
   {
     "id": "aishub",
@@ -256,7 +294,14 @@
     "ownership": {
       "detail": "Astra Paging Ltd, Bulgaria, lists AISHub among its projects. Astra Paging also launched VesselFinder. AISHub does not name its operator.",
       "sourceUrl": "https://www.astrapaging.com/about"
-    }
+    },
+    "stationBenefits": [
+      {
+        "type": "stationStats",
+        "detail": "Station statistics and member map access.",
+        "sourceUrl": "https://www.aishub.net/join-us"
+      }
+    ]
   },
   {
     "id": "aprs-fi",
@@ -306,7 +351,14 @@
       "detail": "About two years. Older data is deleted.",
       "sourceUrl": "https://aprs.fi/page/faq"
     },
-    "ownership": null
+    "ownership": null,
+    "stationBenefits": [
+      {
+        "type": "stationStats",
+        "detail": "Public station listing and receiver statistics if you add a station location.",
+        "sourceUrl": "https://en.aprs.fi/page/ais_feeding"
+      }
+    ]
   },
   {
     "id": "boat-beacon",
@@ -353,7 +405,29 @@
     "ownership": {
       "detail": "Pocket Mariner Ltd, Wales, UK.",
       "sourceUrl": "https://apps.apple.com/app/id494877039"
-    }
+    },
+    "stationBenefits": [
+      {
+        "type": "stationStats",
+        "detail": "Dedicated port and live station page on request.",
+        "sourceUrl": "https://pocketmariner.com/ais-ship-tracking/cover-your-area/set-up-and-ais-shore-station/how-to-setup-a-pocket-mariner-ais-station/"
+      },
+      {
+        "type": "trackingPlan",
+        "detail": "Complimentary apps for approved hosts.",
+        "sourceUrl": "https://pocketmariner.com/ais-ship-tracking/cover-your-area/set-up-and-ais-shore-station/how-to-setup-a-pocket-mariner-ais-station/"
+      },
+      {
+        "type": "mapEmbed",
+        "detail": "Embed the station’s live map on your own site.",
+        "sourceUrl": "https://pocketmariner.com/ais-ship-tracking/cover-your-area/set-up-and-ais-shore-station/how-to-setup-a-pocket-mariner-ais-station/"
+      },
+      {
+        "type": "receiverKit",
+        "detail": "Preconfigured receiver for suitable sites.",
+        "sourceUrl": "https://pocketmariner.com/ais-ship-tracking/cover-your-area/set-up-and-ais-shore-station/how-to-setup-a-pocket-mariner-ais-station/"
+      }
+    ]
   },
   {
     "id": "marinetraffic",
@@ -409,7 +483,34 @@
     "ownership": {
       "detail": "Kpler acquired MarineTraffic in March 2023, along with FleetMon.",
       "sourceUrl": "https://www.kpler.com/blog/kpler-acquires-marinetraffic-and-fleetmon-for-maritime-sector-expansion"
-    }
+    },
+    "stationBenefits": [
+      {
+        "type": "feedForwarding",
+        "detail": "Can send your own feed to an IP address and port you choose by arrangement.",
+        "sourceUrl": "https://support.marinetraffic.com/en/articles/9552990-as-an-active-ais-partner-can-i-get-ais-data"
+      },
+      {
+        "type": "stationStats",
+        "detail": "Public station details with availability statistics.",
+        "sourceUrl": "https://support.marinetraffic.com/en/articles/9552976-what-benefits-do-i-get-as-an-ais-partner"
+      },
+      {
+        "type": "feedAlerts",
+        "detail": "Offline email alerts with a configurable delay of 30 minutes to 24 hours.",
+        "sourceUrl": "https://support.marinetraffic.com/en/articles/9552982-manage-your-ais-stations"
+      },
+      {
+        "type": "trackingPlan",
+        "detail": "Essential above 40% station availability or Enterprise above 85% over three months.",
+        "sourceUrl": "https://support.marinetraffic.com/en/articles/9552976-what-benefits-do-i-get-as-an-ais-partner"
+      },
+      {
+        "type": "receiverKit",
+        "detail": "Free receiver and shipping for approved sites, with priority for areas with little existing coverage.",
+        "sourceUrl": "https://support.marinetraffic.com/en/articles/9712449-how-to-request-an-ais-station"
+      }
+    ]
   },
   {
     "id": "myshiptracking",
@@ -456,7 +557,24 @@
       "detail": "A contributor's live Chief Officer account shows 100 days of vessel tracks and 50 days of vessel history and port activity. This differs from the public contributor page, which lists 60 days of historical tracks and playback and 100 days of port calls.",
       "sourceUrl": "https://github.com/openwatersio/awesome-ais-aggregators/issues/5#issuecomment-7587883737"
     },
-    "ownership": null
+    "ownership": null,
+    "stationBenefits": [
+      {
+        "type": "feedForwarding",
+        "detail": "Self-service forwarding of your own feed to another IP address and port.",
+        "sourceUrl": "https://www.myshiptracking.com/help-center/contributors/add-your-station"
+      },
+      {
+        "type": "stationStats",
+        "detail": "Real-time station reports.",
+        "sourceUrl": "https://www.myshiptracking.com/help-center/contributors/add-your-station"
+      },
+      {
+        "type": "trackingPlan",
+        "detail": "Chief Officer account once the feed is active.",
+        "sourceUrl": "https://www.myshiptracking.com/help-center/contributors/add-your-station"
+      }
+    ]
   },
   {
     "id": "pelyr",
@@ -501,7 +619,14 @@
     "ownership": {
       "detail": "Operated by Dr. Zürner GmbH, St. Veit an der Glan, Austria.",
       "sourceUrl": "https://dashboard.pelyr.com/legal/legal-notice/"
-    }
+    },
+    "stationBenefits": [
+      {
+        "type": "stationStats",
+        "detail": "Station dashboard with availability and reception statistics.",
+        "sourceUrl": "https://dashboard.pelyr.com/legal/contributor-terms"
+      }
+    ]
   },
   {
     "id": "radarvirtuel",
@@ -541,7 +666,14 @@
       "status": "unconfirmed"
     },
     "trackHistory": null,
-    "ownership": null
+    "ownership": null,
+    "stationBenefits": [
+      {
+        "type": "stationStats",
+        "detail": "Dedicated station page with received traffic and reception charts.",
+        "sourceUrl": "https://radarvirtuel.com/contribute"
+      }
+    ]
   },
   {
     "id": "sdrmap",
@@ -585,7 +717,14 @@
     "ownership": {
       "detail": "Individual operator in Greven, Germany. Noncommercial.",
       "sourceUrl": "https://sdrmap.org/impressum.php"
-    }
+    },
+    "stationBenefits": [
+      {
+        "type": "stationStats",
+        "detail": "Public station status and reception graphs.",
+        "sourceUrl": "https://sdrmap.org/"
+      }
+    ]
   },
   {
     "id": "shipfinder",
@@ -628,7 +767,19 @@
     "ownership": {
       "detail": "Pinkfroot Ltd, UK, which also runs Plane Finder.",
       "sourceUrl": "https://apps.apple.com/gb/app/ship-finder/id363360636"
-    }
+    },
+    "stationBenefits": [
+      {
+        "type": "trackingPlan",
+        "detail": "Contributors can request free apps.",
+        "sourceUrl": "https://shipfinder.co/about/coverage/"
+      },
+      {
+        "type": "receiverKit",
+        "detail": "Receiver and setup may be available for sites that improve coverage.",
+        "sourceUrl": "https://shipfinder.co/about/coverage/"
+      }
+    ]
   },
   {
     "id": "shippingexplorer",
@@ -673,7 +824,19 @@
     "ownership": {
       "detail": "ShippingExplorer S.L., Tenerife, Spain.",
       "sourceUrl": "https://www.shippingexplorer.net/"
-    }
+    },
+    "stationBenefits": [
+      {
+        "type": "trackingPlan",
+        "detail": "Personal full-access license for contributors.",
+        "sourceUrl": "https://www.shippingexplorer.net/en/freeaccess"
+      },
+      {
+        "type": "receiverKit",
+        "detail": "Equipment and shipping for qualifying sites in coverage gaps.",
+        "sourceUrl": "https://www.shippingexplorer.net/en/freeaccess"
+      }
+    ]
   },
   {
     "id": "shipxplorer",
@@ -718,7 +881,24 @@
     "ownership": {
       "detail": "AirNav Systems, which also runs AirNav Radar.",
       "sourceUrl": "https://www.shipxplorer.com/about"
-    }
+    },
+    "stationBenefits": [
+      {
+        "type": "stationStats",
+        "detail": "Station statistics for contributors.",
+        "sourceUrl": "https://www.shipxplorer.com/subscribe"
+      },
+      {
+        "type": "trackingPlan",
+        "detail": "Business membership for contributors, with manual vessel track exports.",
+        "sourceUrl": "https://www.shipxplorer.com/subscribe"
+      },
+      {
+        "type": "receiverKit",
+        "detail": "Free receiver for qualified sites in coverage gaps.",
+        "sourceUrl": "https://www.shipxplorer.com/addcoverage"
+      }
+    ]
   },
   {
     "id": "vesselfinder",
@@ -775,7 +955,29 @@
     "ownership": {
       "detail": "VesselFinder Ltd, Sliven, Bulgaria. Astra Paging Ltd sells the apps and also lists AISHub.",
       "sourceUrl": "https://www.vesselfinder.com/terms"
-    }
+    },
+    "stationBenefits": [
+      {
+        "type": "stationStats",
+        "detail": "Public station page with real-time activity and coverage statistics.",
+        "sourceUrl": "https://stations.vesselfinder.com/become-partner"
+      },
+      {
+        "type": "feedAlerts",
+        "detail": "Email when the station stops reporting or performance drops.",
+        "sourceUrl": "https://stations.vesselfinder.com/become-partner"
+      },
+      {
+        "type": "trackingPlan",
+        "detail": "Complimentary Premium account for AIS partners.",
+        "sourceUrl": "https://stations.vesselfinder.com/become-partner"
+      },
+      {
+        "type": "mapEmbed",
+        "detail": "Personalized live map for your own website.",
+        "sourceUrl": "https://stations.vesselfinder.com/become-partner"
+      }
+    ]
   },
   {
     "id": "vesseltracker",
@@ -822,6 +1024,23 @@
     "ownership": {
       "detail": "Part of Wood Mackenzie. Genscape acquired it in 2013.",
       "sourceUrl": "https://www.vesseltracker.com/en/static/about_vesseltracker.html"
-    }
+    },
+    "stationBenefits": [
+      {
+        "type": "stationStats",
+        "detail": "Approved hosts get a local browser view of their receiver data.",
+        "sourceUrl": "https://vtweb.vtprod.vesseltracker.com/en/static/antenna-partner.html"
+      },
+      {
+        "type": "trackingPlan",
+        "detail": "Complimentary Coastal account for approved hosts.",
+        "sourceUrl": "https://vtweb.vtprod.vesseltracker.com/en/static/antenna-partner.html"
+      },
+      {
+        "type": "receiverKit",
+        "detail": "Receiver kit, shipping, and technical support for approved hosts.",
+        "sourceUrl": "https://vtweb.vtprod.vesseltracker.com/en/static/antenna-partner.html"
+      }
+    ]
   }
 ]

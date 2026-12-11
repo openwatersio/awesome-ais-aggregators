@@ -1,4 +1,5 @@
 import { readFileSync, writeFileSync } from "node:fs";
+import { stationBenefitTypes } from "../site/filters.mjs";
 
 const entries = JSON.parse(
   readFileSync(new URL("../aggregators.json", import.meta.url), "utf8"),
@@ -20,7 +21,6 @@ const headings = [
   "Commercial use",
   "Your data rights",
   "Redistribute network data",
-  "Other benefits",
 ];
 const statusLabels = {
   yes: "Yes",
@@ -49,7 +49,6 @@ const rows = entries.map((entry) => {
     status(commercial),
     `Share elsewhere<br>${status(shareElsewhere)}<br>Reception license · ${license ? link(license.detail, license.sourceUrl) : "Unconfirmed"}`,
     status(redistribute),
-    link(entry.benefit, entry.benefitSourceUrl),
   ]);
 });
 
@@ -57,13 +56,27 @@ const readme = `# Awesome AIS Aggregators
 
 Where to send data from your AIS receiver. Compare feed methods, signup steps, and what you get back for contributing.
 
-[Browse the directory](https://openwatersio.github.io/awesome-ais-aggregators/) · [Report a correction](https://github.com/openwatersio/awesome-ais-aggregators/issues/new?template=ais-aggregator.yml) · [Directory JSON](aggregators.json) · [Versioned downloads](https://github.com/openwatersio/awesome-ais-aggregators/releases) · [Contributing](CONTRIBUTING.md)
+[Browse the directory](https://openwatersio.github.io/awesome-ais-aggregators/) · [Station operator benefits](#station-operator-benefits) · [Report a correction](https://github.com/openwatersio/awesome-ais-aggregators/issues/new?template=ais-aggregator.yml) · [Directory JSON](aggregators.json) · [Versioned downloads](https://github.com/openwatersio/awesome-ais-aggregators/releases) · [Contributing](CONTRIBUTING.md)
 
 ${row(headings)}
 ${row(headings.map(() => "---"))}
 ${rows.join("\n")}
 
 Free Access describes what you can use without feeding or paying. A Yes rating also requires Raw NMEA access that is at least conditional. Raw NMEA stream means network data sent back to contributors, not your own feed forwarded. Track history is how far back you can see a vessel's past positions. Unconfirmed means we could not verify the answer in public documentation. Verification dates are in the JSON.
+
+## Station operator benefits
+
+These offers depend on the provider’s eligibility rules. Feed forwarding sends your own receptions to a destination you choose. The contributor feed in the table above gives you access to the network’s data.
+
+${row(["Network", "Benefits"])}
+${row(["---", "---"])}
+${entries.map(({ name, stationBenefits }) => row([
+  name,
+  stationBenefits.length ? `<ul>${stationBenefits.map(({ type, detail, sourceUrl }) => {
+    const { emoji, label } = stationBenefitTypes[type];
+    return `<li>${emoji} ${link(label, sourceUrl)} · ${detail}</li>`;
+  }).join("")}</ul>` : "Unconfirmed",
+])).join("\n")}
 
 ## Acquired or closed
 

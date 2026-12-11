@@ -1,3 +1,16 @@
+export const stationBenefitTypes = {
+  feedForwarding: { emoji: "🔀", label: "Forwards your feed" },
+  stationStats: { emoji: "📊", label: "Station stats" },
+  feedAlerts: { emoji: "🔔", label: "Feed alerts" },
+  trackingPlan: { emoji: "🎟️", label: "Tracking plan or app" },
+  mapEmbed: { emoji: "🗺️", label: "Embeddable map" },
+  receiverKit: { emoji: "📡", label: "Receiver kit and support" },
+};
+
+export function stationBenefitValues(entry) {
+  return (entry.stationBenefits ?? []).map(({ type }) => stationBenefitTypes[type].label);
+}
+
 export function feedMethods(protocols) {
   return protocols.split(/,\s*|\s+or\s+/).map((method) => {
     const label = method.trim();

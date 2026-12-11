@@ -120,6 +120,8 @@ tbody th:first-child { background: inherit; }
 #former-table td:last-child { min-width: 270px; }
 .stack { display: grid; justify-items: start; gap: 6px; }
 .detail { color: var(--muted); }
+.benefit-list { min-width: 235px; margin: 0; padding-left: 1em; }
+.benefit-list li + li { margin-top: 6px; }
 .badge { display: inline-block; padding: 2px 7px; border: 1px solid #dce8e4; border-radius: 5px; background: #f0f5f3; color: #2c504b; font-size: 0.73rem; font-weight: 650; }
 .badge.yes { background: #e3f4ec; color: #12563e; }
 .badge.conditional { background: #fcf2d9; color: #6c4807; border-color: #ecdfbe; }

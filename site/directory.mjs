@@ -1,4 +1,4 @@
-import { feedMethods, matchesFilters } from "./filters.mjs";
+import { feedMethods, matchesFilters, stationBenefitTypes, stationBenefitValues } from "./filters.mjs";
 
 const unconfirmed = "Unconfirmed";
 const titleCase = (value) => value[0].toUpperCase() + value.slice(1);
@@ -54,7 +54,7 @@ const network = {
 };
 
 const feed = {
-  key: "feed", label: "Feed method", filter: "chips",
+  key: "feed", label: "Feed method", filter: "chips", preferredChoices: ["UDP", "MQTT", "HTTP"],
   values: (entry) => feedMethods(entry.protocols).map(({ value }) => value),
   cell: (entry) => element("div", { className: "stack" },
     element("div", { className: "chips" }, ...feedMethods(entry.protocols).map(({ label }) => badge(label))),
@@ -63,10 +63,30 @@ const feed = {
   ),
 };
 
+const stationBenefits = {
+  key: "stationBenefits", label: "Station operator benefits", filter: "chips",
+  values: stationBenefitValues,
+  cell: (entry) => {
+    if (!entry.stationBenefits) return noted(entry.benefit ?? unconfirmed, entry.benefitSourceUrl);
+    if (!entry.stationBenefits.length) return unconfirmed;
+    return element("ul", { className: "benefit-list" },
+      ...entry.stationBenefits.map(({ type, detail, sourceUrl }) => {
+        const { emoji, label } = stationBenefitTypes[type];
+        return element("li", {},
+          element("span", { text: `${emoji} `, "aria-hidden": "true" }),
+          noted(label, sourceUrl),
+          ` · ${detail}`,
+        );
+      }),
+    );
+  },
+};
+
 const activeColumns = [
   network,
   feed,
   { ...statusColumn("free", "Free Access"), quick: true },
+  stationBenefits,
   statusColumn("contributors", "Contributor API or feed"),
   statusColumn("research", "Research access"),
   statusColumn("rawNmea", "Raw NMEA stream", (entry) => entry.rawNmea),
@@ -76,7 +96,6 @@ const activeColumns = [
   sourceColumn("receptionLicense", "Reception license", (entry) => entry.receptionLicense),
   statusColumn("redistribute", "Redistribute network data"),
   sourceColumn("ownership", "Ownership", (entry) => entry.ownership),
-  sourceColumn("benefit", "Other benefits", (entry) => ({ detail: entry.benefit, sourceUrl: entry.benefitSourceUrl })),
 ];
 
 const formerColumns = [
@@ -110,13 +129,16 @@ function comparison(container, entries, columns, title, notes) {
     const { key, label, filter } = column;
     if (filter === "chips") {
       const options = choices(entries, column);
-      const preferred = ["UDP", "MQTT", "HTTP"];
-      const methods = [...preferred.filter((method) => options.includes(method)), ...options.filter((method) => !preferred.includes(method))];
+      const preferred = column.preferredChoices ?? [];
+      const orderedOptions = [
+        ...preferred.filter((value) => options.includes(value)),
+        ...options.filter((value) => !preferred.includes(value)),
+      ];
       const group = element("fieldset", {}, element("legend", { text: label }));
       const chips = element("div", { className: "chips" });
-      for (const method of methods) {
-        const control = element("input", { type: "checkbox", name: key, value: method });
-        chips.append(element("label", { className: "chip" }, control, element("span", { text: method })));
+      for (const value of orderedOptions) {
+        const control = element("input", { type: "checkbox", name: key, value });
+        chips.append(element("label", { className: "chip" }, control, element("span", { text: value })));
         controls.push(control);
       }
       group.append(chips);
