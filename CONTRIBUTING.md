@@ -8,6 +8,8 @@ For a listed service, use `yes`, `conditional`, `no`, or `unconfirmed` in each a
 
 Move a network that was acquired, merged, or shut down to `former-aggregators.json` with its status (`acquired`, `closing`, or `closed`), date, successor, and a source. A network that was acquired but still accepts feeds stays in `aggregators.json` and records the acquisition under `ownership`. Keep the date of your documentation check in `checkedOn` in the JSON.
 
+Record documented operator perks in `stationBenefits` using one entry per type with a `detail` and a provider `sourceUrl`. Use the types in `site/filters.mjs`. Include eligibility in the detail and use an empty array when no perks are confirmed. The older `benefit` and `benefitSourceUrl` fields remain available to JSON consumers.
+
 Edit `aggregators.json` and run `node scripts/update-readme.mjs` to regenerate the directory table. Keep each entry's ID stable. Use absolute HTTPS setup URLs and ISO dates (`YYYY-MM-DD`).
 
 Put Open Waters AIS first in `aggregators.json`. Sort the remaining networks alphabetically by display name, ignoring case and punctuation. The generated Markdown table follows the same order.
