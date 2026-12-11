@@ -32,7 +32,7 @@ These offers depend on the provider’s eligibility rules. Feed forwarding sends
 
 | Network | Benefits |
 | --- | --- |
-| Open Waters AIS | <ul><li>📊 [Station stats](<https://openwaters.io/api/ais/#stations>) · Named station page with last heard, vessel counts, and coverage. Network messages identify their source and station.</li></ul> |
+| Open Waters AIS | <ul><li>📊 [Station stats](<https://openwaters.io/api/ais/#stations>) · Named station page with last heard, vessel counts, and coverage. Network messages identify their source and station.</li><li>📡 [Receiver kit and support](<https://openwaters.io/ais/#receiver-kit>) · Receiver equipment, software, and shipping for approved sites.</li></ul> |
 | Airframes | <ul><li>📊 [Station stats](<https://docs.airframes.io/docs/feeding/your-station/>) · Station page with reception and feed statistics.</li><li>🔔 [Feed alerts](<https://docs.airframes.io/docs/feeding/your-station/>) · Opt-in email, browser, or webhook alerts for claimed stations.</li></ul> |
 | AIS-catcher Community Map | <ul><li>📊 [Station stats](<https://www.aiscatcher.org/guides/community>) · A sharing key gives the station a named page with coverage statistics.</li></ul> |
 | AIS Friends | <ul><li>📊 [Station stats](<https://www.aisfriends.com/terms-of-use>) · Real-time feed monitoring. Vessel particulars unlock at a separate quality threshold.</li><li>🔔 [Feed alerts](<https://www.aisfriends.com/terms-of-use>) · Email after more than six hours offline.</li></ul> |

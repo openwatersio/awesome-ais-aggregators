@@ -62,6 +62,11 @@
         "type": "stationStats",
         "detail": "Named station page with last heard, vessel counts, and coverage. Network messages identify their source and station.",
         "sourceUrl": "https://openwaters.io/api/ais/#stations"
+      },
+      {
+        "type": "receiverKit",
+        "detail": "Receiver equipment, software, and shipping for approved sites.",
+        "sourceUrl": "https://openwaters.io/ais/#receiver-kit"
       }
     ]
   },
