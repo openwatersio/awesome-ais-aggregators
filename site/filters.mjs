@@ -1,3 +1,10 @@
+export const statusLabels = {
+  yes: "Yes",
+  conditional: "Conditional",
+  no: "No",
+  unconfirmed: "Unconfirmed",
+};
+
 export const stationBenefitTypes = {
   feedForwarding: { emoji: "🔀", label: "Forwards your feed" },
   stationStats: { emoji: "📊", label: "Station stats" },

@@ -1,6 +1,6 @@
-import { feedMethods, matchesFilters, stationBenefitTypes, stationBenefitValues } from "./filters.mjs";
+import { feedMethods, matchesFilters, statusLabels, stationBenefitTypes, stationBenefitValues } from "./filters.mjs";
 
-const unconfirmed = "Unconfirmed";
+const { unconfirmed } = statusLabels;
 const titleCase = (value) => value[0].toUpperCase() + value.slice(1);
 
 function element(tag, { text, className, ...attributes } = {}, ...children) {
@@ -16,7 +16,7 @@ function noted(text, url) {
   return url?.startsWith("https://") ? element("a", { text, href: url }) : text;
 }
 
-function badge(text, status = "") {
+function badge(text, status = text === unconfirmed ? "unconfirmed" : "") {
   return element("span", { text, className: `badge ${status}` });
 }
 
@@ -26,7 +26,7 @@ function sourceColumn(key, label, value) {
     values: (entry) => [value(entry)?.detail ?? unconfirmed],
     cell: (entry) => {
       const source = value(entry);
-      return noted(source?.detail ?? unconfirmed, source?.sourceUrl);
+      return source ? noted(source.detail, source.sourceUrl) : badge(unconfirmed);
     },
   };
 }
@@ -34,14 +34,13 @@ function sourceColumn(key, label, value) {
 function statusColumn(key, label, value = (entry) => entry.access[key]) {
   return {
     key, label, filter: "select",
-    values: (entry) => [titleCase(value(entry).status)],
+    values: (entry) => [statusLabels[value(entry)?.status ?? "unconfirmed"]],
     cell: (entry) => {
-      const { status, detail, sourceUrl } = value(entry);
-      const label = titleCase(status);
-      const marker = badge(label, status);
-      return element("div", { className: "stack" },
-        sourceUrl?.startsWith("https://") ? element("a", { href: sourceUrl }, marker) : marker,
-        ...(detail ? [element("span", { className: "detail", text: detail })] : []),
+      const { status = "unconfirmed", detail, sourceUrl } = value(entry) ?? {};
+      const answer = badge(statusLabels[status], status);
+      const explanation = detail ?? (sourceUrl ? "Source" : "");
+      return element("div", { className: "stack" }, answer,
+        ...(explanation ? [element("span", { className: "detail" }, noted(explanation, sourceUrl))] : []),
       );
     },
   };
@@ -67,8 +66,8 @@ const stationBenefits = {
   key: "stationBenefits", label: "Station operator benefits", filter: "chips",
   values: stationBenefitValues,
   cell: (entry) => {
-    if (!entry.stationBenefits) return noted(entry.benefit ?? unconfirmed, entry.benefitSourceUrl);
-    if (!entry.stationBenefits.length) return unconfirmed;
+    if (!entry.stationBenefits && entry.benefit) return noted(entry.benefit, entry.benefitSourceUrl);
+    if (!entry.stationBenefits?.length) return badge(unconfirmed);
     return element("ul", { className: "benefit-list" },
       ...entry.stationBenefits.map(({ type, detail, sourceUrl }) => {
         const { emoji, label } = stationBenefitTypes[type];
@@ -90,7 +89,7 @@ const activeColumns = [
   statusColumn("contributors", "Contributor API or feed"),
   statusColumn("research", "Research access"),
   statusColumn("rawNmea", "Raw NMEA stream", (entry) => entry.rawNmea),
-  sourceColumn("trackHistory", "Track history", (entry) => entry.trackHistory),
+  statusColumn("trackHistory", "Track history", (entry) => entry.trackHistory),
   statusColumn("commercial", "Commercial use"),
   statusColumn("shareElsewhere", "Share your feed elsewhere"),
   sourceColumn("receptionLicense", "Reception license", (entry) => entry.receptionLicense),

@@ -16,6 +16,7 @@ const columns = [
   { key: "name", values: (entry) => [entry.name] },
   { key: "stationBenefits", values: stationBenefitValues },
   { key: "research", values: (entry) => [entry.access.research.status] },
+  { key: "trackHistory", values: (entry) => [entry.trackHistory?.status ?? "unconfirmed"] },
 ];
 const results = (filters) => entries.filter((entry) => matchesFilters(entry, columns, filters));
 assert.deepEqual(results({ feed: ["MQTT"] }).map((entry) => entry.id), ["open-waters-ais"]);
@@ -53,4 +54,18 @@ for (const entry of entries) {
     assert.ok(detail.trim());
     assert.equal(new URL(sourceUrl).protocol, "https:");
   }
+}
+
+assert.ok(results({ trackHistory: ["yes"] }).some(({ id }) => id === "open-waters-ais"));
+assert.ok(results({ trackHistory: ["conditional"] }).some(({ id }) => id === "marinetraffic"));
+assert.ok(results({ trackHistory: ["unconfirmed"] }).some(({ id }) => id === "airframes"));
+
+for (const { name, trackHistory } of entries) {
+  if (trackHistory === null) continue;
+  assert.ok(
+    ["yes", "conditional", "no", "unconfirmed"].includes(trackHistory.status),
+    `${name} needs a track history answer`,
+  );
+  assert.ok(trackHistory.detail.trim());
+  assert.equal(new URL(trackHistory.sourceUrl).protocol, "https:");
 }

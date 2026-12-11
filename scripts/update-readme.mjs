@@ -1,5 +1,5 @@
 import { readFileSync, writeFileSync } from "node:fs";
-import { stationBenefitTypes } from "../site/filters.mjs";
+import { stationBenefitTypes, statusLabels } from "../site/filters.mjs";
 
 const entries = JSON.parse(
   readFileSync(new URL("../aggregators.json", import.meta.url), "utf8"),
@@ -19,24 +19,20 @@ const headings = [
   "Raw NMEA stream",
   "Track history",
   "Commercial use",
-  "Your data rights",
+  "Share your feed elsewhere",
+  "Reception license",
   "Redistribute network data",
 ];
-const statusLabels = {
-  yes: "Yes",
-  conditional: "Conditional",
-  no: "No",
-  unconfirmed: "Unconfirmed",
-};
 const cell = (value) => value.replaceAll("|", "\\|").replaceAll("\n", " ");
 const link = (label, url) => url ? `[${label}](<${url}>)` : label;
 const row = (cells) => `| ${cells.map(cell).join(" | ")} |`;
-const status = ({ status, detail, sourceUrl }) =>
-  [link(statusLabels[status], sourceUrl), detail].filter(Boolean).join("<br>");
+const answer = (label) => `**${label}**`;
+const status = ({ status = "unconfirmed", detail, sourceUrl } = {}) =>
+  [answer(statusLabels[status]), detail ? link(detail, sourceUrl) : sourceUrl && link("Source", sourceUrl)]
+    .filter(Boolean).join("<br>");
 const rows = entries.map((entry) => {
   const { free, research, contributors, commercial, shareElsewhere, redistribute } = entry.access;
-  const license = entry.receptionLicense;
-  const noted = (value) => value ? link(value.detail, value.sourceUrl) : "Unconfirmed";
+  const noted = (value) => value ? link(value.detail, value.sourceUrl) : answer(statusLabels.unconfirmed);
   return row([
     entry.name,
     noted(entry.ownership),
@@ -45,9 +41,10 @@ const rows = entries.map((entry) => {
     status(research),
     status(contributors),
     status(entry.rawNmea),
-    noted(entry.trackHistory),
+    status(entry.trackHistory ?? undefined),
     status(commercial),
-    `Share elsewhere<br>${status(shareElsewhere)}<br>Reception license · ${license ? link(license.detail, license.sourceUrl) : "Unconfirmed"}`,
+    status(shareElsewhere),
+    noted(entry.receptionLicense),
     status(redistribute),
   ]);
 });
@@ -62,7 +59,7 @@ ${row(headings)}
 ${row(headings.map(() => "---"))}
 ${rows.join("\n")}
 
-Free Access describes what you can use without feeding or paying. A Yes rating also requires Raw NMEA access that is at least conditional. Raw NMEA stream means network data sent back to contributors, not your own feed forwarded. Track history is how far back you can see a vessel's past positions. Unconfirmed means we could not verify the answer in public documentation. Verification dates are in the JSON.
+Free Access describes what you can use without feeding or paying. A Yes rating also requires Raw NMEA access that is at least conditional. Raw NMEA stream means network data sent back to contributors, not your own feed forwarded. Track history shows whether past vessel positions are available. See the detail for any access conditions or limits. Unconfirmed means we could not verify the answer in public documentation. Verification dates are in the JSON.
 
 ## Station operator benefits
 
@@ -75,7 +72,7 @@ ${entries.map(({ name, stationBenefits }) => row([
   stationBenefits.length ? `<ul>${stationBenefits.map(({ type, detail, sourceUrl }) => {
     const { emoji, label } = stationBenefitTypes[type];
     return `<li>${emoji} ${link(label, sourceUrl)} · ${detail}</li>`;
-  }).join("")}</ul>` : "Unconfirmed",
+  }).join("")}</ul>` : answer(statusLabels.unconfirmed),
 ])).join("\n")}
 
 ## Acquired or closed
