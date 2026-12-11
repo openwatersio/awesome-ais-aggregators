@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { feedMethods, matchesFilters, stationBenefitTypes, stationBenefitValues } from "./filters.mjs";
+import { feedMethods, feedWithoutAccount, matchesFilters, stationBenefitTypes, stationBenefitValues } from "./filters.mjs";
 
 const protocolValues = (protocols) => feedMethods(protocols).map(({ value }) => value);
 const entries = JSON.parse(readFileSync(new URL("../aggregators.json", import.meta.url)));
@@ -14,7 +14,7 @@ assert.deepEqual(feedMethods("HTTPS via AIS-catcher"), [{ label: "HTTPS via AIS-
 const columns = [
   { key: "feed", values: (entry) => protocolValues(entry.protocols) },
   { key: "name", values: (entry) => [entry.name] },
-  { key: "accountRequired", values: (entry) => [entry.accountRequired?.status] },
+  { key: "feedWithoutAccount", values: (entry) => [feedWithoutAccount(entry.accountRequired)?.status] },
   { key: "stationBenefits", values: stationBenefitValues },
   { key: "research", values: (entry) => [entry.access.research.status] },
   { key: "trackHistory", values: (entry) => [entry.trackHistory?.status ?? "unconfirmed"] },
@@ -72,7 +72,15 @@ for (const { name, trackHistory } of entries) {
 }
 
 const openWaters = entries.find(({ id }) => id === "open-waters-ais");
-assert.ok(results({ accountRequired: ["no"] }).includes(openWaters));
+const withoutAccount = results({ feedWithoutAccount: ["yes"] });
+assert.ok(withoutAccount.includes(openWaters));
+assert.ok(!withoutAccount.some(({ id }) => id === "marinetraffic" || id === "shippingexplorer"));
+assert.ok(results({ feedWithoutAccount: ["no"] }).some(({ id }) => id === "marinetraffic"));
+const conditionalAccount = { status: "conditional", detail: "Depends on the feed method." };
+assert.deepEqual(feedWithoutAccount(conditionalAccount), conditionalAccount);
+assert.deepEqual(feedWithoutAccount({ status: "unconfirmed" }), { status: "unconfirmed" });
+assert.equal(feedWithoutAccount(undefined), undefined);
+assert.deepEqual(feedWithoutAccount(openWaters.accountRequired), { ...openWaters.accountRequired, status: "yes" });
 assert.equal(openWaters.receptionLicense.label, "CC0");
 assert.doesNotMatch(openWaters.signup, /account/i);
 for (const answer of [openWaters.access.commercial, openWaters.rawNmea, openWaters.access.contributors, openWaters.access.redistribute]) {

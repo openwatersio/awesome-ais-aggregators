@@ -5,6 +5,16 @@ export const statusLabels = {
   unconfirmed: "Unconfirmed",
 };
 
+const accountFreeStatus = { yes: "no", no: "yes" };
+
+export function feedWithoutAccount(requirement) {
+  if (!requirement) return undefined;
+  return {
+    ...requirement,
+    status: accountFreeStatus[requirement.status] ?? requirement.status,
+  };
+}
+
 export const stationBenefitTypes = {
   feedForwarding: { emoji: "🔀", label: "Forwards your feed" },
   stationStats: { emoji: "📊", label: "Station stats" },
