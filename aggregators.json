@@ -50,8 +50,9 @@
       "sourceUrl": "https://openwaters.io/api/ais/"
     },
     "trackHistory": {
-      "detail": "Up to 366 days per request on every tier.",
-      "sourceUrl": "https://openwaters.io/api/ais/"
+      "status": "yes",
+      "detail": "Up to 366 days per request on every tier. Available dates vary by vessel and coverage.",
+      "sourceUrl": "https://openwaters.io/api/ais/#track-availability"
     },
     "ownership": {
       "detail": "Open Waters. Independent.",
@@ -175,7 +176,11 @@
     "rawNmea": {
       "status": "unconfirmed"
     },
-    "trackHistory": null,
+    "trackHistory": {
+      "status": "yes",
+      "detail": "Vessel tracks on the public community map.",
+      "sourceUrl": "https://www.aiscatcher.org/about"
+    },
     "ownership": {
       "detail": "Hobby project by the AIS-catcher developer.",
       "sourceUrl": "https://github.com/jvde-github/ais-catcher"
@@ -227,7 +232,11 @@
     "rawNmea": {
       "status": "unconfirmed"
     },
-    "trackHistory": null,
+    "trackHistory": {
+      "status": "conditional",
+      "detail": "Up to 30 days through the API for qualifying contributors.",
+      "sourceUrl": "https://www.aisfriends.com/docs/api/v1"
+    },
     "ownership": null,
     "stationBenefits": [
       {
@@ -293,7 +302,8 @@
       "sourceUrl": "https://www.aishub.net/join-us"
     },
     "trackHistory": {
-      "detail": "Latest positions only. No track history in the contributor API.",
+      "status": "unconfirmed",
+      "detail": "The contributor API returns latest positions only.",
       "sourceUrl": "https://www.aishub.net/join-us"
     },
     "ownership": {
@@ -353,6 +363,7 @@
       "status": "unconfirmed"
     },
     "trackHistory": {
+      "status": "yes",
       "detail": "About two years. Older data is deleted.",
       "sourceUrl": "https://aprs.fi/page/faq"
     },
@@ -482,8 +493,9 @@
       "sourceUrl": "https://support.marinetraffic.com/en/articles/9552990-as-an-active-ais-partner-can-i-get-ais-data"
     },
     "trackHistory": {
-      "detail": "Five years for station owners on the free Professional plans. Free-user history is unconfirmed.",
-      "sourceUrl": "https://support.marinetraffic.com/en/articles/9553011-the-new-station-owners-free-subscription-plans-is-here"
+      "status": "conditional",
+      "detail": "Up to five years with Enterprise for eligible station owners.",
+      "sourceUrl": "https://support.marinetraffic.com/en/articles/9552976-what-benefits-do-i-get-as-an-ais-partner"
     },
     "ownership": {
       "detail": "Kpler acquired MarineTraffic in March 2023, along with FleetMon.",
@@ -559,7 +571,8 @@
       "status": "unconfirmed"
     },
     "trackHistory": {
-      "detail": "A contributor's live Chief Officer account shows 100 days of vessel tracks and 50 days of vessel history and port activity. This differs from the public contributor page, which lists 60 days of historical tracks and playback and 100 days of port calls.",
+      "status": "conditional",
+      "detail": "Chief Officer lists 60 days of tracks. A contributor reports 100 days in their account.",
       "sourceUrl": "https://github.com/openwatersio/awesome-ais-aggregators/issues/5#issuecomment-7587883737"
     },
     "ownership": null,
@@ -591,7 +604,9 @@
     "setupUrl": "https://www.pelyr.com/network/",
     "access": {
       "free": {
-        "status": "unconfirmed"
+        "status": "yes",
+        "detail": "Free account includes a vessel map, API, and live stream for noncommercial use.",
+        "sourceUrl": "https://pelyr.com/free-ais/"
       },
       "research": {
         "status": "unconfirmed"
@@ -620,7 +635,11 @@
       "detail": "TCP NMEA stream with Community or Enterprise access. Community access is reviewed individually.",
       "sourceUrl": "https://www.pelyr.com/network/"
     },
-    "trackHistory": null,
+    "trackHistory": {
+      "status": "yes",
+      "detail": "Three days of history on the Free plan.",
+      "sourceUrl": "https://dashboard.pelyr.com/pricing/"
+    },
     "ownership": {
       "detail": "Operated by Dr. Zürner GmbH, St. Veit an der Glan, Austria.",
       "sourceUrl": "https://dashboard.pelyr.com/legal/legal-notice/"
@@ -716,7 +735,8 @@
       "status": "unconfirmed"
     },
     "trackHistory": {
-      "detail": "Three to five days. The map offers 4-hour to 5-day ranges.",
+      "status": "yes",
+      "detail": "The map offers track ranges up to five days.",
       "sourceUrl": "https://sdrmap.org/"
     },
     "ownership": {
@@ -882,7 +902,11 @@
     "rawNmea": {
       "status": "unconfirmed"
     },
-    "trackHistory": null,
+    "trackHistory": {
+      "status": "yes",
+      "detail": "Seven days of history on Basic and up to 365 days on Business.",
+      "sourceUrl": "https://www.shipxplorer.com/subscribe"
+    },
     "ownership": {
       "detail": "AirNav Systems, which also runs AirNav Radar.",
       "sourceUrl": "https://www.shipxplorer.com/about"
@@ -954,6 +978,7 @@
       "sourceUrl": "https://www.vesselfinder.com/realtime-ais-data"
     },
     "trackHistory": {
+      "status": "conditional",
       "detail": "Seven days with Premium, which contributors receive.",
       "sourceUrl": "https://apps.apple.com/us/app/vesselfinder/id918080862"
     },
