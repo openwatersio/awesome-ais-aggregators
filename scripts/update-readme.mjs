@@ -12,7 +12,8 @@ const former = JSON.parse(
 const headings = [
   "Network",
   "Ownership",
-  "Feed method & signup",
+  "Feed method",
+  "Account required",
   "Free Access",
   "Research access",
   "Contributor API or feed",
@@ -27,9 +28,10 @@ const cell = (value) => value.replaceAll("|", "\\|").replaceAll("\n", " ");
 const link = (label, url) => url ? `[${label}](<${url}>)` : label;
 const row = (cells) => `| ${cells.map(cell).join(" | ")} |`;
 const answer = (label) => `**${label}**`;
-const status = ({ status = "unconfirmed", detail, sourceUrl } = {}) =>
-  [answer(statusLabels[status]), detail ? link(detail, sourceUrl) : sourceUrl && link("Source", sourceUrl)]
+const answerWithDetail = (label, { detail, sourceUrl } = {}) =>
+  [answer(label), detail ? link(detail, sourceUrl) : sourceUrl && link("Source", sourceUrl)]
     .filter(Boolean).join("<br>");
+const status = (value) => answerWithDetail(statusLabels[value?.status ?? "unconfirmed"], value);
 const rows = entries.map((entry) => {
   const { free, research, contributors, commercial, shareElsewhere, redistribute } = entry.access;
   const noted = (value) => value ? link(value.detail, value.sourceUrl) : answer(statusLabels.unconfirmed);
@@ -37,6 +39,7 @@ const rows = entries.map((entry) => {
     entry.name,
     noted(entry.ownership),
     [entry.protocols, entry.signup, link("Setup", entry.setupUrl)].join("<br>"),
+    status(entry.accountRequired),
     status(free),
     status(research),
     status(contributors),
@@ -44,7 +47,7 @@ const rows = entries.map((entry) => {
     status(entry.trackHistory ?? undefined),
     status(commercial),
     status(shareElsewhere),
-    noted(entry.receptionLicense),
+    answerWithDetail(entry.receptionLicense?.label ?? statusLabels.unconfirmed, entry.receptionLicense ?? undefined),
     status(redistribute),
   ]);
 });
@@ -59,7 +62,7 @@ ${row(headings)}
 ${row(headings.map(() => "---"))}
 ${rows.join("\n")}
 
-Free Access describes what you can use without feeding or paying. A Yes rating also requires Raw NMEA access that is at least conditional. Raw NMEA stream means network data sent back to contributors, not your own feed forwarded. Track history shows whether past vessel positions are available. See the detail for any access conditions or limits. Unconfirmed means we could not verify the answer in public documentation. Verification dates are in the JSON.
+Account required refers to a login needed to start feeding AIS. Free Access describes what you can use without feeding or paying. A Yes rating also requires Raw NMEA access that is at least conditional. Raw NMEA stream means network data sent back to contributors, not your own feed forwarded. Track history shows whether past vessel positions are available. See the detail for any access conditions or limits. Unconfirmed means we could not verify the answer in public documentation. Verification dates are in the JSON.
 
 ## Station operator benefits
 

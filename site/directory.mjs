@@ -31,17 +31,20 @@ function sourceColumn(key, label, value) {
   };
 }
 
+function answerCell(label, detail, sourceUrl, status) {
+  const explanation = detail ?? (sourceUrl ? "Source" : "");
+  return element("div", { className: "stack" }, badge(label, status),
+    ...(explanation ? [element("span", { className: "detail" }, noted(explanation, sourceUrl))] : []),
+  );
+}
+
 function statusColumn(key, label, value = (entry) => entry.access[key]) {
   return {
     key, label, filter: "select",
     values: (entry) => [statusLabels[value(entry)?.status ?? "unconfirmed"]],
     cell: (entry) => {
       const { status = "unconfirmed", detail, sourceUrl } = value(entry) ?? {};
-      const answer = badge(statusLabels[status], status);
-      const explanation = detail ?? (sourceUrl ? "Source" : "");
-      return element("div", { className: "stack" }, answer,
-        ...(explanation ? [element("span", { className: "detail" }, noted(explanation, sourceUrl))] : []),
-      );
+      return answerCell(statusLabels[status], detail, sourceUrl, status);
     },
   };
 }
@@ -81,9 +84,22 @@ const stationBenefits = {
   },
 };
 
+const receptionLicense = {
+  key: "receptionLicense", label: "Reception license",
+  values: ({ receptionLicense }) => receptionLicense
+    ? [receptionLicense.label ?? unconfirmed, receptionLicense.detail]
+    : [unconfirmed],
+  cell: ({ receptionLicense }) => answerCell(
+    receptionLicense?.label ?? unconfirmed,
+    receptionLicense?.detail,
+    receptionLicense?.sourceUrl,
+  ),
+};
+
 const activeColumns = [
   network,
   feed,
+  statusColumn("accountRequired", "Account required", (entry) => entry.accountRequired),
   { ...statusColumn("free", "Free Access"), quick: true },
   stationBenefits,
   statusColumn("contributors", "Contributor API or feed"),
@@ -92,7 +108,7 @@ const activeColumns = [
   statusColumn("trackHistory", "Track history", (entry) => entry.trackHistory),
   statusColumn("commercial", "Commercial use"),
   statusColumn("shareElsewhere", "Share your feed elsewhere"),
-  sourceColumn("receptionLicense", "Reception license", (entry) => entry.receptionLicense),
+  receptionLicense,
   statusColumn("redistribute", "Redistribute network data"),
   sourceColumn("ownership", "Ownership", (entry) => entry.ownership),
 ];
@@ -207,7 +223,7 @@ async function load(path) {
 Promise.all([load("../aggregators.json"), load("../former-aggregators.json")])
   .then(([active, former]) => {
     comparison(document.querySelector("#active"), active, activeColumns, "Active networks",
-      "Free Access describes what’s available without feeding or paying. A Yes rating also requires Raw NMEA access that is at least conditional. Unconfirmed means the answer could not be verified in public documentation.");
+      "Account required refers to a login needed to start feeding AIS. Free Access describes what’s available without feeding or paying. A Yes rating also requires Raw NMEA access that is at least conditional. Unconfirmed means the answer could not be verified in public documentation.");
     comparison(document.querySelector("#former-table"), former, formerColumns, "Acquired or closed networks");
   })
   .catch((error) => {
