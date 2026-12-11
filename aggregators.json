@@ -3,10 +3,14 @@
     "id": "open-waters-ais",
     "name": "Open Waters AIS",
     "protocols": "UDP, MQTT, HTTP, WebSocket",
-    "signup": "Send UDP without an account. Use a token for MQTT, HTTP, or WebSocket.",
+    "signup": "Use a token for MQTT, HTTP, or WebSocket.",
     "benefit": "Named station credit and per-message source and station identifiers.",
     "checkedOn": "2026-12-09",
     "setupUrl": "https://openwaters.io/ais/contribute/",
+    "accountRequired": {
+      "status": "no",
+      "sourceUrl": "https://openwaters.io/ais/contribute/"
+    },
     "access": {
       "free": {
         "status": "yes",
@@ -19,13 +23,13 @@
         "sourceUrl": "https://openwaters.io/ais/pricing/"
       },
       "contributors": {
-        "status": "conditional",
-        "detail": "Live API and raw NMEA. Qualify with 1,000 previously unheard messages in a rolling 24 hours.",
+        "status": "yes",
+        "detail": "Live API access for stations that contribute 1,000 previously unheard messages in a rolling 24 hours.",
         "sourceUrl": "https://openwaters.io/ais/contribute/"
       },
       "commercial": {
-        "status": "conditional",
-        "detail": "Included within limits for qualifying stations. Paid tiers are available.",
+        "status": "yes",
+        "detail": "Qualifying contributors can use the hosted service commercially within contributor limits.",
         "sourceUrl": "https://openwaters.io/ais/pricing/"
       },
       "shareElsewhere": {
@@ -34,19 +38,20 @@
         "sourceUrl": "https://github.com/openwatersio/aiscast/blob/main/docs/contributor-agreement.md"
       },
       "redistribute": {
-        "status": "conditional",
-        "detail": "Volunteer aggregate is ODbL. Follow separate partner-feed terms.",
+        "status": "yes",
+        "detail": "You can redistribute the volunteer aggregate under ODbL. Partner feeds follow their own terms.",
         "sourceUrl": "https://openwaters.io/ais/#license"
       }
     },
     "receptionLicense": {
-      "detail": "CC0 public-domain dedication for individual receptions.",
+      "label": "CC0",
+      "detail": "Individual receptions are dedicated to the public domain. Aggregators can choose a license for their own databases built from those receptions.",
       "sourceUrl": "https://github.com/openwatersio/aiscast/blob/main/docs/contributor-agreement.md"
     },
     "benefitSourceUrl": "https://openwaters.io/api/ais/",
     "rawNmea": {
-      "status": "conditional",
-      "detail": "Deduplicated network NMEA with TAG blocks over WebSocket for qualifying contributors.",
+      "status": "yes",
+      "detail": "Deduplicated NMEA with TAG blocks over WebSocket for qualifying contributors.",
       "sourceUrl": "https://openwaters.io/api/ais/"
     },
     "trackHistory": {
@@ -79,6 +84,11 @@
     "benefit": "Station statistics, feeder analytics, and outage alerts.",
     "checkedOn": "2026-12-09",
     "setupUrl": "https://docs.airframes.io/docs/feeding/ais/",
+    "accountRequired": {
+      "status": "no",
+      "detail": "An account is used to claim a feed.",
+      "sourceUrl": "https://docs.airframes.io/docs/feeding/your-station/"
+    },
     "access": {
       "free": {
         "status": "conditional",
@@ -112,6 +122,7 @@
       }
     },
     "receptionLicense": {
+      "label": "Perpetual grant",
       "detail": "Worldwide, royalty-free, perpetual grant for use and licensing.",
       "sourceUrl": "https://app.airframes.io/terms/coverage"
     },
@@ -145,6 +156,11 @@
     "benefit": "Named station page and coverage statistics.",
     "checkedOn": "2026-12-09",
     "setupUrl": "https://www.aiscatcher.org/about",
+    "accountRequired": {
+      "status": "no",
+      "detail": "Station registration is available for named sharing or a dedicated UDP port.",
+      "sourceUrl": "https://www.aiscatcher.org/guides/community"
+    },
     "access": {
       "free": {
         "status": "conditional",
@@ -201,6 +217,11 @@
     "benefit": "Feed monitoring and outage emails. Qualifying stations unlock vessel particulars.",
     "checkedOn": "2026-12-07",
     "setupUrl": "https://www.aisfriends.com/register",
+    "accountRequired": {
+      "status": "no",
+      "detail": "AIS Friends creates your account once your feed starts.",
+      "sourceUrl": "https://www.aisfriends.com/terms-of-use"
+    },
     "access": {
       "free": {
         "status": "conditional",
@@ -259,6 +280,11 @@
     "benefit": "Station statistics and access to the member map.",
     "checkedOn": "2026-12-09",
     "setupUrl": "https://www.aishub.net/join-us",
+    "accountRequired": {
+      "status": "no",
+      "detail": "Apply to receive connection details by email.",
+      "sourceUrl": "https://www.aishub.net/join-us"
+    },
     "access": {
       "free": {
         "status": "conditional",
@@ -292,6 +318,7 @@
       }
     },
     "receptionLicense": {
+      "label": "Nonexclusive grant",
       "detail": "Nonexclusive grant. The provider can continue using previously contributed data.",
       "sourceUrl": "https://www.aishub.net/terms"
     },
@@ -322,10 +349,14 @@
     "id": "aprs-fi",
     "name": "aprs.fi",
     "protocols": "HTTP",
-    "signup": "Create an account and get your AIS password.",
+    "signup": "Get an AIS password for your feed.",
     "benefit": "Public station listing and receiver statistics if you add a station location.",
     "checkedOn": "2026-12-09",
     "setupUrl": "https://en.aprs.fi/page/ais_feeding",
+    "accountRequired": {
+      "status": "yes",
+      "sourceUrl": "https://en.aprs.fi/page/ais_feeding"
+    },
     "access": {
       "free": {
         "status": "conditional",
@@ -355,6 +386,7 @@
       }
     },
     "receptionLicense": {
+      "label": "Web sharing permission",
       "detail": "ShipPlotter’s lowercase share ID permits web redistribution. Broader terms are unconfirmed.",
       "sourceUrl": "https://en.aprs.fi/page/ais_feeding"
     },
@@ -384,6 +416,10 @@
     "benefit": "Dedicated port and live station page on request. Approved hosts may receive equipment and apps.",
     "checkedOn": "2026-12-09",
     "setupUrl": "https://pocketmariner.com/ais-ship-tracking/cover-your-area/set-up-and-ais-shore-station/",
+    "accountRequired": {
+      "status": "no",
+      "sourceUrl": "https://pocketmariner.com/ais-ship-tracking/cover-your-area/set-up-and-ais-shore-station/"
+    },
     "access": {
       "free": {
         "status": "conditional",
@@ -449,10 +485,14 @@
     "id": "marinetraffic",
     "name": "MarineTraffic",
     "protocols": "UDP or TCP",
-    "signup": "Create an account and add a receiving station for a unique port.",
+    "signup": "Add a receiving station to get a unique port.",
     "benefit": "Public station statistics and plan upgrades based on station availability.",
     "checkedOn": "2026-12-09",
     "setupUrl": "https://support.marinetraffic.com/en/articles/9552981-how-to-add-your-ais-station-and-share-data",
+    "accountRequired": {
+      "status": "yes",
+      "sourceUrl": "https://support.marinetraffic.com/en/articles/9552981-how-to-add-your-ais-station-and-share-data"
+    },
     "access": {
       "free": {
         "status": "yes",
@@ -533,10 +573,14 @@
     "id": "myshiptracking",
     "name": "MyShipTracking",
     "protocols": "UDP or TCP",
-    "signup": "Create a free account and add a station to receive a dedicated port.",
+    "signup": "Add a station to get a dedicated port.",
     "benefit": "Chief Officer account, station monitoring, and forwarding of your own feed.",
     "checkedOn": "2026-12-10",
     "setupUrl": "https://www.myshiptracking.com/help-center/contributors/add-your-station",
+    "accountRequired": {
+      "status": "yes",
+      "sourceUrl": "https://www.myshiptracking.com/help-center/contributors/add-your-station"
+    },
     "access": {
       "free": {
         "status": "conditional",
@@ -602,6 +646,11 @@
     "benefit": "Station dashboard with reception insights. Contributors can apply for a Community plan.",
     "checkedOn": "2026-12-10",
     "setupUrl": "https://www.pelyr.com/network/",
+    "accountRequired": {
+      "status": "yes",
+      "detail": "Register the station in your dashboard.",
+      "sourceUrl": "https://pelyr.com/network/"
+    },
     "access": {
       "free": {
         "status": "yes",
@@ -660,6 +709,11 @@
     "benefit": "Dedicated station page with reception charts.",
     "checkedOn": "2026-12-07",
     "setupUrl": "https://radarvirtuel.com/contribute",
+    "accountRequired": {
+      "status": "no",
+      "detail": "Request station activation by email.",
+      "sourceUrl": "https://radarvirtuel.com/contribute"
+    },
     "access": {
       "free": {
         "status": "conditional",
@@ -707,6 +761,11 @@
     "benefit": "Public station status and reception graphs.",
     "checkedOn": "2026-12-09",
     "setupUrl": "https://github.com/sdrmap/docs/wiki/2.1-Feeding",
+    "accountRequired": {
+      "status": "no",
+      "detail": "Request station credentials by email.",
+      "sourceUrl": "https://github.com/sdrmap/docs/wiki/2.1-Feeding"
+    },
     "access": {
       "free": {
         "status": "conditional",
@@ -759,6 +818,10 @@
     "benefit": "Contributors can ask for free apps.",
     "checkedOn": "2026-12-09",
     "setupUrl": "https://shipfinder.co/about/coverage/",
+    "accountRequired": {
+      "status": "no",
+      "sourceUrl": "https://shipfinder.co/about/coverage/"
+    },
     "access": {
       "free": {
         "status": "conditional",
@@ -814,6 +877,9 @@
     "benefit": "Personal full-access license for contributors. Equipment is available in selected coverage gaps.",
     "checkedOn": "2026-12-09",
     "setupUrl": "https://www.shippingexplorer.net/en/freeaccess",
+    "accountRequired": {
+      "status": "unconfirmed"
+    },
     "access": {
       "free": {
         "status": "conditional",
@@ -871,6 +937,11 @@
     "benefit": "Business subscription for contributors, including manual vessel track exports and station stats.",
     "checkedOn": "2026-12-09",
     "setupUrl": "https://www.shipxplorer.com/addcoverage",
+    "accountRequired": {
+      "status": "no",
+      "detail": "SXFeeder can start sharing before you claim the station. An account is needed to claim it.",
+      "sourceUrl": "https://www.shipxplorer.com/addcoverage"
+    },
     "access": {
       "free": {
         "status": "conditional",
@@ -937,6 +1008,11 @@
     "benefit": "Premium account, public station page, outage alerts, and an embeddable map.",
     "checkedOn": "2026-12-09",
     "setupUrl": "https://stations.vesselfinder.com/become-partner",
+    "accountRequired": {
+      "status": "no",
+      "detail": "VesselFinder sends connection settings after you apply and activates Premium once you go live.",
+      "sourceUrl": "https://stations.vesselfinder.com/become-partner"
+    },
     "access": {
       "free": {
         "status": "conditional",
@@ -968,6 +1044,7 @@
       }
     },
     "receptionLicense": {
+      "label": "Sublicensable grant",
       "detail": "Worldwide, royalty-free, transferable and sublicensable grant, including commercial use.",
       "sourceUrl": "https://www.vesselfinder.com/terms"
     },
@@ -1017,6 +1094,9 @@
     "benefit": "Approved hosts get a Coastal account, local browser view, kit, and technical support.",
     "checkedOn": "2026-12-09",
     "setupUrl": "https://vtweb.vtprod.vesseltracker.com/en/static/antenna-partner.html",
+    "accountRequired": {
+      "status": "unconfirmed"
+    },
     "access": {
       "free": {
         "status": "conditional",

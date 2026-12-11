@@ -14,6 +14,7 @@ assert.deepEqual(feedMethods("HTTPS via AIS-catcher"), [{ label: "HTTPS via AIS-
 const columns = [
   { key: "feed", values: (entry) => protocolValues(entry.protocols) },
   { key: "name", values: (entry) => [entry.name] },
+  { key: "accountRequired", values: (entry) => [entry.accountRequired?.status] },
   { key: "stationBenefits", values: stationBenefitValues },
   { key: "research", values: (entry) => [entry.access.research.status] },
   { key: "trackHistory", values: (entry) => [entry.trackHistory?.status ?? "unconfirmed"] },
@@ -68,4 +69,17 @@ for (const { name, trackHistory } of entries) {
   );
   assert.ok(trackHistory.detail.trim());
   assert.equal(new URL(trackHistory.sourceUrl).protocol, "https:");
+}
+
+const openWaters = entries.find(({ id }) => id === "open-waters-ais");
+assert.ok(results({ accountRequired: ["no"] }).includes(openWaters));
+assert.equal(openWaters.receptionLicense.label, "CC0");
+assert.doesNotMatch(openWaters.signup, /account/i);
+for (const answer of [openWaters.access.commercial, openWaters.rawNmea, openWaters.access.contributors, openWaters.access.redistribute]) {
+  assert.equal(answer.status, "yes");
+  assert.ok(answer.detail.trim());
+}
+for (const entry of entries) {
+  assert.ok(["yes", "conditional", "no", "unconfirmed"].includes(entry.accountRequired.status), entry.name);
+  if (entry.receptionLicense) assert.ok(entry.receptionLicense.label.trim(), entry.name);
 }
