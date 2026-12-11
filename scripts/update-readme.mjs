@@ -52,9 +52,9 @@ const rows = entries.map((entry) => {
   ]);
 });
 
-const readme = `# Awesome AIS Aggregators
+const readme = `# Awesome Marine AIS Aggregators
 
-Where to send data from your AIS receiver. Compare feed methods, signup steps, and what you get back for contributing.
+Compare marine networks that accept vessel-tracking data from your Automatic Identification System (AIS) receiver. See how to feed each network, what you get for contributing, and how you can use its data.
 
 [Browse the directory](https://openwatersio.github.io/awesome-ais-aggregators/) · [Station operator benefits](#station-operator-benefits) · [Report a correction](https://github.com/openwatersio/awesome-ais-aggregators/issues/new?template=ais-aggregator.yml) · [Directory JSON](aggregators.json) · [Versioned downloads](https://github.com/openwatersio/awesome-ais-aggregators/releases) · [Contributing](CONTRIBUTING.md)
 
