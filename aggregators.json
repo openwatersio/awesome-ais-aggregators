@@ -1001,6 +1001,84 @@
     ]
   },
   {
+    "id": "ulster-radar",
+    "name": "Ulster Radar",
+    "protocols": "HTTP",
+    "signup": "Register the receiver for a station ID and feeder key. Shipfeeder and ADSB.im have built-in settings.",
+    "benefit": "Free All Access membership while feeding, plus station statistics.",
+    "checkedOn": "2026-12-12",
+    "setupUrl": "https://ulsterradar.com/feed-ais",
+    "accountRequired": {
+      "status": "no",
+      "detail": "Registration needs a name, email and area. An account is only needed for the membership perk and feeder statistics.",
+      "sourceUrl": "https://ulsterradar.com/feed-ais#how"
+    },
+    "access": {
+      "free": {
+        "status": "conditional",
+        "detail": "Free live map, app and 30 days of ship playback. No raw NMEA or API.",
+        "sourceUrl": "https://ulsterradar.com/feed-ais#terms"
+      },
+      "research": {
+        "status": "no",
+        "detail": "Data is for viewing on Ulster Radar only.",
+        "sourceUrl": "https://ulsterradar.com/feed-ais#terms"
+      },
+      "contributors": {
+        "status": "no",
+        "detail": "No data feed or API for contributors. Feeders get free All Access membership features.",
+        "sourceUrl": "https://ulsterradar.com/feed-ais#terms"
+      },
+      "commercial": {
+        "status": "no",
+        "detail": "Commercial use is not permitted.",
+        "sourceUrl": "https://ulsterradar.com/feed-ais#terms"
+      },
+      "shareElsewhere": {
+        "status": "yes",
+        "detail": "You can feed other networks with the same receptions.",
+        "sourceUrl": "https://ulsterradar.com/feed-ais#terms"
+      },
+      "redistribute": {
+        "status": "no",
+        "detail": "Ship data may not be copied or redistributed.",
+        "sourceUrl": "https://ulsterradar.com/feed-ais#terms"
+      }
+    },
+    "receptionLicense": {
+      "label": "Nonexclusive grant",
+      "detail": "Feeders keep their rights and grant a non-exclusive licence to store, display and use receptions on Ulster Radar, including after they stop feeding.",
+      "sourceUrl": "https://ulsterradar.com/feed-ais#terms"
+    },
+    "benefitSourceUrl": "https://ulsterradar.com/feed-ais#benefits",
+    "rawNmea": {
+      "status": "no",
+      "detail": "No raw NMEA stream is offered.",
+      "sourceUrl": "https://ulsterradar.com/feed-ais#terms"
+    },
+    "trackHistory": {
+      "status": "yes",
+      "detail": "Free ship playback of the last 30 days on the website and app.",
+      "sourceUrl": "https://ulsterradar.com/feed-ais#terms"
+    },
+    "ownership": {
+      "detail": "Ulster Radar, run independently by Barry Flood and Nicola Bradley.",
+      "sourceUrl": "https://ulsterradar.com/feed-ais#terms"
+    },
+    "stationBenefits": [
+      {
+        "type": "stationStats",
+        "detail": "Messages per day on the public Receivers page and a 14-day table in My feeders.",
+        "sourceUrl": "https://ulsterradar.com/feed-ais#benefits"
+      },
+      {
+        "type": "trackingPlan",
+        "detail": "Free All Access membership (all Pro features and Ground School) while the receiver feeds, for registrations linked to an Ulster Radar account.",
+        "sourceUrl": "https://ulsterradar.com/feed-ais#benefits"
+      }
+    ]
+  },
+  {
     "id": "vesselfinder",
     "name": "VesselFinder",
     "protocols": "Unconfirmed",
