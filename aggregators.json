@@ -482,6 +482,62 @@
     ]
   },
   {
+    "id": "hpradar",
+    "name": "HPRadar",
+    "protocols": "UDP",
+    "signup": "Email HP Radar for the current AIS-catcher port and format.",
+    "benefit": "Station attribution and public feeder statistics.",
+    "checkedOn": "2026-12-13",
+    "setupUrl": "https://hpradar.com/contribute",
+    "accountRequired": {
+      "status": "unconfirmed",
+      "detail": "The operator described anonymous UDP feeds in June 2026. Current account requirements are unclear.",
+      "sourceUrl": "https://discussions.flightaware.com/t/does-anyone-monitor-ais-ship-and-vessel-tracking/53634/524"
+    },
+    "access": {
+      "free": {
+        "status": "conditional",
+        "detail": "Free live vessel map and feeder leaderboard.",
+        "sourceUrl": "https://marine.hpradar.com/"
+      },
+      "research": {
+        "status": "unconfirmed"
+      },
+      "contributors": {
+        "status": "unconfirmed",
+        "detail": "Contributors can request a JSON API tier with 1,000 requests per hour. Access remains unverified.",
+        "sourceUrl": "https://hpradar.com/api"
+      },
+      "commercial": {
+        "status": "unconfirmed"
+      },
+      "shareElsewhere": {
+        "status": "unconfirmed"
+      },
+      "redistribute": {
+        "status": "unconfirmed"
+      }
+    },
+    "receptionLicense": null,
+    "benefitSourceUrl": "https://hpradar.com/contribute",
+    "rawNmea": {
+      "status": "unconfirmed"
+    },
+    "trackHistory": {
+      "status": "unconfirmed",
+      "detail": "The map builds trails locally as positions arrive. Historical queries are unconfirmed.",
+      "sourceUrl": "https://marine.hpradar.com/"
+    },
+    "ownership": null,
+    "stationBenefits": [
+      {
+        "type": "stationStats",
+        "detail": "The public feeder leaderboard shows packet counts and online status.",
+        "sourceUrl": "https://marine.hpradar.com/"
+      }
+    ]
+  },
+  {
     "id": "marinetraffic",
     "name": "MarineTraffic",
     "protocols": "UDP or TCP",
