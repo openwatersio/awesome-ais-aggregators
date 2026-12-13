@@ -185,6 +185,18 @@ function comparison(container, entries, columns, title, notes) {
   container.append(form, bar, scroll);
   if (notes) container.append(element("p", { className: "notes", text: notes }));
 
+  // The horizontal scroller captures CSS sticky positioning, so follow the page vertically.
+  const header = table.tHead;
+  function pinHeader() {
+    const { top, height } = table.getBoundingClientRect();
+    const offset = Math.max(0, Math.min(-top, height - header.getBoundingClientRect().height));
+    header.style.transform = offset ? `translateY(${offset}px)` : "";
+  }
+  window.addEventListener("scroll", pinHeader, { passive: true });
+  const observer = new ResizeObserver(pinHeader);
+  observer.observe(table);
+  observer.observe(document.body);
+
   function update() {
     for (const control of controls) {
       const { name, type, value } = control;
