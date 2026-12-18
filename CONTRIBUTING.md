@@ -14,6 +14,10 @@ Edit `aggregators.json` and run `node scripts/update-readme.mjs` to regenerate t
 
 Put Open Waters AIS first in `aggregators.json`. Sort the remaining networks alphabetically by display name, ignoring case and punctuation. The generated Markdown table follows the same order.
 
+## Review
+
+This repository does not use the Open Waters multi-reviewer code review (`openwaters:openwaters-review`). Before opening a pull request, run `node scripts/update-readme.mjs` and `node --test site/filters.test.mjs`, then ask a model to check each changed entry against the linked provider pages. Providers read their own entries and send corrections through an [AIS aggregator correction](https://github.com/openwatersio/awesome-ais-aggregators/issues/new?template=ais-aggregator.yml) issue.
+
 ## Directory website
 
 GitHub Pages uses GitHub Actions to publish the site on pushes to `main`. The site reads both JSON files directly. To preview it locally, run `python3 -m http.server 8000` from the repository root and open [localhost:8000](http://localhost:8000). Run `node --test site/filters.test.mjs` to check the filters.

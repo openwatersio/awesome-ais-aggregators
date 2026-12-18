@@ -210,6 +210,78 @@
     ]
   },
   {
+    "id": "ais-commons",
+    "name": "AIS Commons",
+    "protocols": "UDP, HTTP",
+    "signup": "Register for a station port, or send UDP to the shared port 10110 without an account.",
+    "benefit": "Station page with feed checks. Registered stations unlock network data.",
+    "checkedOn": "2026-12-18",
+    "setupUrl": "https://aiscommons.org/docs/feeding",
+    "accountRequired": {
+      "status": "no",
+      "detail": "The shared port takes feeds without an account. A station port of your own needs one.",
+      "sourceUrl": "https://aiscommons.org/docs/feeding"
+    },
+    "access": {
+      "free": {
+        "status": "conditional",
+        "detail": "Public live map. Network data through the API is for members, and membership is free.",
+        "sourceUrl": "https://aiscommons.org/terms"
+      },
+      "research": {
+        "status": "unconfirmed"
+      },
+      "contributors": {
+        "status": "conditional",
+        "detail": "REST, WebSocket, and raw NMEA for a registered station with open access. Access opens with the first data that passes checks. After 1,000 passing messages on 3 days, it holds through silences up to 72 hours. Feeds on the shared port get no data access.",
+        "sourceUrl": "https://aiscommons.org/docs/feeding"
+      },
+      "commercial": {
+        "status": "yes",
+        "detail": "Members may use the data for any lawful purpose, including commercial services, with credit. No paid tier.",
+        "sourceUrl": "https://aiscommons.org/terms"
+      },
+      "shareElsewhere": {
+        "status": "yes",
+        "detail": "You may feed your stations to other networks. Send only what your own receiver picks up over the air.",
+        "sourceUrl": "https://aiscommons.org/terms"
+      },
+      "redistribute": {
+        "status": "conditional",
+        "detail": "Use in your own products is allowed with credit. You may not pass raw NMEA on as a feed, mirror the access channels, or send the data to other networks.",
+        "sourceUrl": "https://aiscommons.org/terms"
+      }
+    },
+    "receptionLicense": {
+      "label": "Permanent grant",
+      "detail": "Non-exclusive, worldwide, royalty-free, permanent license to Solward Kft. You keep your own rights.",
+      "sourceUrl": "https://aiscommons.org/terms"
+    },
+    "benefitSourceUrl": "https://aiscommons.org/docs/feeding",
+    "rawNmea": {
+      "status": "conditional",
+      "detail": "Raw NMEA stream for members whose station opens access.",
+      "sourceUrl": "https://aiscommons.org/terms"
+    },
+    "trackHistory": null,
+    "ownership": {
+      "detail": "Operated by Solward Kft., Hungary, which also runs the commercial VesselAPI as a regular member.",
+      "sourceUrl": "https://aiscommons.org/terms"
+    },
+    "stationBenefits": [
+      {
+        "type": "stationStats",
+        "detail": "Station page with last data, vessels heard, and what the feed checks set aside.",
+        "sourceUrl": "https://aiscommons.org/docs/feeding"
+      },
+      {
+        "type": "feedAlerts",
+        "detail": "Optional email when a station sends no passing data for a time you choose, and before an active station pauses.",
+        "sourceUrl": "https://aiscommons.org/terms"
+      }
+    ]
+  },
+  {
     "id": "ais-friends",
     "name": "AIS Friends",
     "protocols": "UDP",
@@ -346,6 +418,85 @@
     ]
   },
   {
+    "id": "ais-trail",
+    "name": "AIS Trail",
+    "protocols": "HTTPS, UDP",
+    "signup": "Add a station without an account to get a station key and a UDP port.",
+    "benefit": "Public station page, offline alerts, and a free Starter plan for linked stations with 80% uptime.",
+    "checkedOn": "2026-12-18",
+    "setupUrl": "https://aistrail.com/feed/",
+    "accountRequired": {
+      "status": "no",
+      "detail": "No account is needed. Link an account to qualify for the free plan.",
+      "sourceUrl": "https://aistrail.com/feed/"
+    },
+    "access": {
+      "free": {
+        "status": "conditional",
+        "detail": "Public live map. The free API plan has 500 credits a month, 7 days of history, and live data delayed 24 hours.",
+        "sourceUrl": "https://aistrail.com/"
+      },
+      "research": {
+        "status": "unconfirmed"
+      },
+      "contributors": {
+        "status": "conditional",
+        "detail": "A linked station with 80% uptime over 7 days gets the free Starter plan after review. The plan ends 7 days after the station stops qualifying.",
+        "sourceUrl": "https://aistrail.com/legal/stations/"
+      },
+      "commercial": {
+        "status": "conditional",
+        "detail": "Accounts are for business use only, within each source's license.",
+        "sourceUrl": "https://aistrail.com/legal/terms/"
+      },
+      "shareElsewhere": {
+        "status": "conditional",
+        "detail": "Station terms let you send the same data to other networks. A UDP feed locks to the first network that sends. HTTPS has no stated lock.",
+        "sourceUrl": "https://aistrail.com/feed/"
+      },
+      "redistribute": {
+        "status": "no",
+        "detail": "Reselling, bulk access, continuous feeds, and white-label use need a written Redistribution Agreement. CC BY 4.0 source data follows its source license.",
+        "sourceUrl": "https://aistrail.com/legal/terms/"
+      }
+    },
+    "receptionLicense": {
+      "label": "Sublicensable grant",
+      "detail": "Worldwide, royalty-free, perpetual, irrevocable, transferable, and sublicensable license to store, publish, sell, and share with other networks, including open-licensed ones.",
+      "sourceUrl": "https://aistrail.com/legal/stations/"
+    },
+    "benefitSourceUrl": "https://aistrail.com/legal/stations/",
+    "rawNmea": {
+      "status": "unconfirmed"
+    },
+    "trackHistory": {
+      "status": "conditional",
+      "detail": "7 days on the free plan. Up to 12 months on paid plans, which the contributor reward may reach.",
+      "sourceUrl": "https://aistrail.com/docs/"
+    },
+    "ownership": {
+      "detail": "Gökhan İbrikçi, an individual trading as AIS Trail. Turkish law governs.",
+      "sourceUrl": "https://aistrail.com/legal/stations/"
+    },
+    "stationBenefits": [
+      {
+        "type": "stationStats",
+        "detail": "Public station page with statistics and a station list entry. The first 20 stations get a founding badge.",
+        "sourceUrl": "https://aistrail.com/legal/stations/"
+      },
+      {
+        "type": "feedAlerts",
+        "detail": "Email after 6 hours offline, if you give an address.",
+        "sourceUrl": "https://aistrail.com/legal/stations/"
+      },
+      {
+        "type": "trackingPlan",
+        "detail": "Free Starter API plan for a linked station with 80% uptime over 7 days.",
+        "sourceUrl": "https://aistrail.com/legal/stations/"
+      }
+    ]
+  },
+  {
     "id": "aprs-fi",
     "name": "aprs.fi",
     "protocols": "HTTP",
@@ -478,6 +629,87 @@
         "type": "receiverKit",
         "detail": "Preconfigured receiver for suitable sites.",
         "sourceUrl": "https://pocketmariner.com/ais-ship-tracking/cover-your-area/set-up-and-ais-shore-station/how-to-setup-a-pocket-mariner-ais-station/"
+      }
+    ]
+  },
+  {
+    "id": "gangway-ais",
+    "name": "Gangway AIS",
+    "protocols": "UDP, HTTPS",
+    "signup": "Send UDP to the shared port without an account. Accept the Station Agreement for a personal port and a private station page.",
+    "benefit": "Private station page with range, uptime, and vessels only your station heard. Station plan with a non-commercial data key.",
+    "checkedOn": "2026-12-18",
+    "setupUrl": "https://gangwayais.com/ais/feed/",
+    "accountRequired": {
+      "status": "no",
+      "detail": "The feed page says no account is needed. A station plan starts once the station joins an account.",
+      "sourceUrl": "https://gangwayais.com/ais/feed/"
+    },
+    "access": {
+      "free": {
+        "status": "conditional",
+        "detail": "Free Lookout account follows 5 vessels with the last 24 hours on the chart.",
+        "sourceUrl": "https://gangwayais.com/"
+      },
+      "research": {
+        "status": "unconfirmed"
+      },
+      "contributors": {
+        "status": "conditional",
+        "detail": "Station Essential gives a station data key: vessels within 570 nm, tracks 3 days back, 2 requests a minute. It needs 85% monthly uptime and a passing daily check. Station Professional is by invitation.",
+        "sourceUrl": "https://gangwayais.com/stations/"
+      },
+      "commercial": {
+        "status": "conditional",
+        "detail": "The station data key is for non-commercial use. Commercial use needs a separate written agreement for each project, or a paid Watch plan.",
+        "sourceUrl": "https://gangwayais.com/legal/station/"
+      },
+      "shareElsewhere": {
+        "status": "yes",
+        "detail": "The grant is not exclusive, and you may send your data to anyone else at any time. Do not pass on another station's data or a network's feed.",
+        "sourceUrl": "https://gangwayais.com/legal/station/"
+      },
+      "redistribute": {
+        "status": "no",
+        "detail": "You may not sell, redistribute, or bulk copy station data or pass on the key.",
+        "sourceUrl": "https://gangwayais.com/legal/station/"
+      }
+    },
+    "receptionLicense": {
+      "label": "Perpetual grant",
+      "detail": "Worldwide, perpetual, irrevocable, royalty-free right to receive, store, use, publish, sell, and pass on station data. It continues after you stop.",
+      "sourceUrl": "https://gangwayais.com/legal/station/"
+    },
+    "benefitSourceUrl": "https://gangwayais.com/stations/",
+    "rawNmea": {
+      "status": "no",
+      "detail": "Apart from station data, no raw data and no pooled stream of what other stations hear.",
+      "sourceUrl": "https://gangwayais.com/legal/station/"
+    },
+    "trackHistory": {
+      "status": "conditional",
+      "detail": "Station Essential keys read tracks 3 days back. Station Professional reads 7 days.",
+      "sourceUrl": "https://gangwayais.com/stations/"
+    },
+    "ownership": {
+      "detail": "Operated by Motto Marine International, a marine survey and consultancy company.",
+      "sourceUrl": "https://gangwayais.com/ais/feed/"
+    },
+    "stationBenefits": [
+      {
+        "type": "stationStats",
+        "detail": "Private station page with coverage, range, history, uptime, and vessels only your station heard. Monthly email report.",
+        "sourceUrl": "https://gangwayais.com/legal/station/"
+      },
+      {
+        "type": "feedAlerts",
+        "detail": "Email after 3 hours with nothing from the station.",
+        "sourceUrl": "https://gangwayais.com/legal/station/"
+      },
+      {
+        "type": "trackingPlan",
+        "detail": "Station plan with a data key for non-commercial use.",
+        "sourceUrl": "https://gangwayais.com/stations/"
       }
     ]
   },
