@@ -66,7 +66,7 @@ These networks were bought, merged into another service, or shut down. If you st
 
 | Network | Status | Date | Now part of | What happened |
 | --- | --- | --- | --- | --- |
-| aisstream.io | Closing | 2026-12 | None | [Sign-ups and new API keys are disabled. The operator is seeking someone to take over its assets.](<https://github.com/aisstream/issues/issues/384>) |
+| aisstream.io | Acquired | 2026-12 | AISHub | [Open Waters reports that AISHub acquired aisstream.io. No public announcement found. The site now directs users to AISHub and says the free stream and existing API keys stop on 31 December 2026.](<https://aisstream.io/>) |
 | exactEarth | Acquired | 2021-11-30 | Spire Global | [Satellite AIS provider. Spire Global completed the acquisition.](<https://spire.com/press-release/spire-global-inc-completes-acquisition-of-exactearth-ltd/>) |
 | FleetMon | Closed | 2023-03-13 | MarineTraffic (Kpler) | [MarineTraffic acquired FleetMon, then Kpler acquired both. FleetMon merged into MarineTraffic and its domain no longer resolves.](<https://www.kpler.com/blog/kpler-acquires-marinetraffic-and-fleetmon-for-maritime-sector-expansion>) |
 | Spire Maritime | Acquired | 2025-04-25 | Kpler | [Satellite AIS business, including the former exactEarth. Kpler completed the acquisition. Spire kept its satellites.](<https://kpler.com/blog/kpler-completes-acquisition-of-spire-maritime-strengthening-maritime-intelligence-capabilities>) |
