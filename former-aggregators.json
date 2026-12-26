@@ -2,11 +2,11 @@
   {
     "id": "aisstream",
     "name": "aisstream.io",
-    "status": "closing",
+    "status": "acquired",
     "date": "2026-12",
-    "detail": "Sign-ups and new API keys are disabled. The operator is seeking someone to take over its assets.",
-    "successor": null,
-    "sourceUrl": "https://github.com/aisstream/issues/issues/384"
+    "detail": "Open Waters reports that AISHub acquired aisstream.io. No public announcement found. The site now directs users to AISHub and says the free stream and existing API keys stop on 31 December 2026.",
+    "successor": "AISHub",
+    "sourceUrl": "https://aisstream.io/"
   },
   {
     "id": "exactearth",
