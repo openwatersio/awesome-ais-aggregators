@@ -1289,6 +1289,77 @@
     ]
   },
   {
+    "id": "sirena-global",
+    "name": "Sirena Global",
+    "protocols": "UDP",
+    "signup": "Add a station on the website or in the app to get your own address and UDP port.",
+    "benefit": "Free Premium while the station sends and for 7 days after its last data.",
+    "checkedOn": "2026-12-30",
+    "setupUrl": "https://global.sirena.network/station",
+    "accountRequired": {
+      "status": "yes",
+      "detail": "A Sirena account. Sign in with Apple or Google on the web, or with Apple in the iPhone, iPad, or Mac app.",
+      "sourceUrl": "https://global.sirena.network/terms#accounts"
+    },
+    "access": {
+      "free": {
+        "status": "conditional",
+        "detail": "Free live map in the app and on the web without an account. Ship cards, search, and filters need Premium.",
+        "sourceUrl": "https://global.sirena.network/terms#service"
+      },
+      "research": {
+        "status": "unconfirmed"
+      },
+      "contributors": {
+        "status": "no",
+        "detail": "No raw positions or tracks for download or through an interface.",
+        "sourceUrl": "https://global.sirena.network/privacy#ships"
+      },
+      "commercial": {
+        "status": "conditional",
+        "detail": "For your own use in the app and web version. The data may not feed another product or service.",
+        "sourceUrl": "https://global.sirena.network/terms#use"
+      },
+      "shareElsewhere": {
+        "status": "yes",
+        "detail": "You keep your rights in your reception and the grant is non-exclusive.",
+        "sourceUrl": "https://global.sirena.network/terms#station"
+      },
+      "redistribute": {
+        "status": "no",
+        "detail": "Raw positions and tracks may not be exported, resold, published, or redistributed.",
+        "sourceUrl": "https://global.sirena.network/terms#use"
+      }
+    },
+    "receptionLicense": {
+      "label": "Permanent grant",
+      "detail": "Free, worldwide, non-exclusive, permanent license to store, combine, analyze, publish, and license station data to others, including for payment. Data already sent stays in the archive after you remove the station.",
+      "sourceUrl": "https://global.sirena.network/terms#station"
+    },
+    "benefitSourceUrl": "https://global.sirena.network/terms#station",
+    "rawNmea": {
+      "status": "no",
+      "detail": "No raw positions are offered for download or through an interface.",
+      "sourceUrl": "https://global.sirena.network/privacy#ships"
+    },
+    "trackHistory": {
+      "status": "unconfirmed",
+      "detail": "No tracks for download or through an interface. Whether Premium shows past tracks is unconfirmed.",
+      "sourceUrl": "https://global.sirena.network/privacy#ships"
+    },
+    "ownership": {
+      "detail": "Anton Dimitrov, self-employed, Varna, Bulgaria.",
+      "sourceUrl": "https://global.sirena.network/terms#who"
+    },
+    "stationBenefits": [
+      {
+        "type": "trackingPlan",
+        "detail": "Free Premium on the account within 5 minutes of the station's first data, until 7 days after its last data. Up to 3 stations per account, more on request.",
+        "sourceUrl": "https://global.sirena.network/terms#station"
+      }
+    ]
+  },
+  {
     "id": "ulster-radar",
     "name": "Ulster Radar",
     "protocols": "HTTP",
